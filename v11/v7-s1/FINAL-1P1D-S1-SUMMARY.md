@@ -6,6 +6,10 @@ qjhs003 为 Prefill 与 Router，qjhs002 为 Decode。两端各 8 张 H20，P �
 
 B2 与 B1 各验收 1 个首段、6 个切换和 7/7 金标。各基线 4 个回访的同一请求均从 P 端 Host KV 搬回 512 token，再由 P→D NIXL 实传，D 端本地缓存及本地重算均为 0。每轮完成双机 16 卡至少 60 秒共同归零。
 
+S1 六次切换累计 B1 为 **1842.463 s**，B2 为 **5581.344 s**。B1 相对 B2 的差值为 **-3738.881 s（-67.0%）**。累计范围为第 2–7 段的 `T_total`，首段和建池在下表单列。
+
+B1 六次切换均为双端 Store 全未命中。对比反映本轮的未命中恢复与 Sleep L2 路径。
+
 S1 每个位置有一对观测。原始回执、派发配置和逐段复算见 [证据索引](evidence-index.json)。
 
 ![首段冷启与逐段切换](b1-b2-switch-sequences.png)
@@ -231,7 +235,9 @@ P 仅纳入完整采样窗。D 仅采用两端共槽且通过时钟检查的完�
 | run ID | 失败记录 |
 | --- | --- |
 | PD-V6-B2-V7B-S1-20261129T020210Z | ['one or more owned components failed to stop normally'] |
+| PD-V6-B1-V7C-S1-20261129T061054Z | ['ValueError: P returned an unsuccessful or misbound started receipt', 'one or more owned components failed to stop normally'] |
 | PD-V6-B1-V7C-S1-20261129T070824Z | ['ValueError: P returned an unsuccessful or misbound started receipt', 'one or more owned components failed to stop normally'] |
+| PD-V6-B1-V7C-S1-20261129T082636Z | ['ValueError: old B1 container did not exit and release'] |
 
 
 [逐段数据](segments.csv) · [证据索引](evidence-index.json)
