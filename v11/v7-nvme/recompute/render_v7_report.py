@@ -1596,7 +1596,10 @@ def copy_with_plot(source, out):
     tables = ["segments.csv"]
     if nvme:
         tables.extend(("paired-comparisons.csv", STANDBY_CSV, RECOVERY_CSV))
-    require(set(files) == {report_name, *tables}, "select a published data bundle without its chart")
+    required = {report_name, *tables}
+    has_chart = CHART_NAME in files
+    require(set(files) == required | ({CHART_NAME} if has_chart else set()),
+            "select a published data bundle with the expected report and CSVs")
     csv_source, report_source = (source / name for name in ("segments.csv", report_name))
     for name in files:
         path = source / name
@@ -1618,12 +1621,17 @@ def copy_with_plot(source, out):
     anchor = DIRECT_CONFIG_SECTION if index.get("qualification") == DIRECT_QUALIFICATION else CONFIG_SECTION
     if nvme:
         anchor = NVME_COMPARE_SECTION
-    require(report.count(anchor) == 1 and CHART_NAME not in report, "unexpected report chart anchor")
+    chart = f"![{CHART_ALT}]({CHART_NAME})"
+    require(report.count(anchor) == 1
+            and report.count(chart) == int(has_chart), "unexpected report chart anchor")
     out.mkdir(exist_ok=False)
     for name in tables:
         (out / name).write_bytes((source / name).read_bytes())
-    (out / report_name).write_text(report.replace(anchor,
-        f"![{CHART_ALT}]({CHART_NAME})\n\n{anchor}", 1), encoding="utf-8")
+    if has_chart:
+        (out / report_name).write_bytes(report_source.read_bytes())
+    else:
+        (out / report_name).write_text(report.replace(anchor, f"{chart}\n\n{anchor}", 1),
+                                       encoding="utf-8", newline="\n")
     plot_sequence(rows, out / CHART_NAME, capacity, sequences)
     for name in (report_name, CHART_NAME):
         data = (out / name).read_bytes()
@@ -1636,7 +1644,7 @@ def main():
     cli.add_argument("--b1", type=Path, help="B1 first-batch receipt or direct S1 result on Prefill")
     cli.add_argument("--b2", type=Path, help="B2 first-batch receipt or direct S1 result on Prefill")
     cli.add_argument("--mixed-b2", action="append", default=[], type=Path, help="accepted mixed-medium B2 S1 or S2 receipt")
-    cli.add_argument("--plot-from", type=Path, help="copy a verified plot-free bundle and add its chart offline")
+    cli.add_argument("--plot-from", type=Path, help="verify a published data bundle and regenerate its chart offline")
     cli.add_argument("--out", type=Path, help="new output directory for a report or chart bundle")
     cli.add_argument("--decode-files-from", choices=("required", "with-startup"),
                      help="print relative Decode rsync paths from one or both fully accepted batches")

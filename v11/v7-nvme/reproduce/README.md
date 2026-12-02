@@ -11,6 +11,12 @@ python -B v11/v7-nvme/reproduce/check_bundle.py verify
 python -B v11/v7-nvme/reproduce/check_bundle.py bindings --baseline B2 --sequence S1 --role P > /tmp/b2-s1-p-bindings.json
 ```
 
+The archived chart can be regenerated from the published CSVs and verified report with Matplotlib 3.10.8. Choose a new output directory. Rendering does not require raw machine logs or GPUs.
+
+```bash
+python -B v11/v7-nvme/recompute/render_v7_report.py --plot-from v11/v7-nvme --out /tmp/sllm-v7-chart
+```
+
 The check verifies the published artifact hashes, 12 role plans, 42 baseline segments and 14 accepted ablation segments. For every slot in the binding template, set the local value. Use paths and addresses from your own deployment. Some slots have a bundled source file and its SHA-256 in the manifest. Treat both bindings and rendered plans as local files.
 
 ```bash
