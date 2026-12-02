@@ -1,0 +1,32 @@
+--- a/pd_cold_worker.py
++++ b/v7-graph-worker.py
+@@ -1,15 +1,28 @@
+ """Add host timestamps to native Worker startup while preserving its loaders."""
+ from contextlib import contextmanager
++import os
+ 
+ from vllm.v1.worker.gpu_worker import Worker
+ 
+-from pd_cold_timing import measure
++from pd_cold_timing import GPU_PROBE_OUTPUT, measure
+ 
+ 
+ class TimedWorker(Worker):
++    def determine_available_memory(self):
++        # 单独记录显存探测，固定 KV 字节和动态预算仍由原生函数处理。
++        with measure('gpu_memory_probe', self.rank, self.vllm_config.kv_transfer_config.engine_id,
++                     directory=GPU_PROBE_OUTPUT):
++            return super().determine_available_memory()
++
+     def load_model(self, *, load_dummy_weights=False):
+         if load_dummy_weights:
+             return super().load_model(load_dummy_weights=True)
++        if os.environ.get('PD_V7_GRAPH_TRACE') == '1':
++            from torch.cuda import CUDAGraph
++            from v7_graph_trace import install
++
++            if not getattr(CUDAGraph, '_pd_v7_trace_installed', False):
++                install(CUDAGraph, f'/output/v7-graph-rank-{self.rank}.jsonl', rank=self.rank)
+         with measure('weights', self.rank, self.vllm_config.kv_transfer_config.engine_id):
+             return super().load_model(load_dummy_weights=False)
+ 
