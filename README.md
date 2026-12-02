@@ -1,11 +1,21 @@
 # ServerlessLLM 模型实验
 
-按模型独立维护代码、协议、审阅及结果：
+从单模型实验、三模型联合基线或复现 Skill 进入。
 
-- [GLM-5.1 FP8](glm/README.md)：既有40个预登记ID及其35成功/5失败、金标、原始事件、报告和冻结运行证据。目录整理不改变任何实验结果，也不新增R24。
-- [Kimi-K2.6](kimi/README.md)：官方冻结INT4适配、CPU校验、源码候选及后续八卡验证准备。尚未完成真实Store转换或GPU/原生服务验证。
-- [SLLM v7 双机 1P+1D](v11/v7-nvme/README.md)：813 GiB B1/B2 基线、[五档消融](v11/v7-extreme/README.md)和[复现 Skill](skills/sllm-v7-reproduction/SKILL.md)。
+## 单模型
 
-各实验目录的 README 和接续记录分别维护；历史记录中的旧路径、commit和哈希保留其原始含义，不批量改写。原本机checkout及服务器数据没有移动；本仓库不包含权重、Store数据、镜像或凭据。
+| 模型 | 资料 |
+| --- | --- |
+| [GLM](glm/README.md) | GLM-5.1 FP8 单模型报告与代码。GLM-5.3 的双机配置见联合基线。 |
+| [Kimi-K2.6](kimi/README.md) | 单模型适配、四条件补测与阶段证据。 |
+| [DeepSeek-V4-Pro](deepseek-v4-pro/README.md) | 单机实验的固定源码、依赖、Store 验收，以及双机计划入口。 |
 
-Kimi当前接续：[NEXT](kimi/controls/kimi_store_v1/NEXT.md)。旧冻结候选仍使用其原清单与校验器；目录调整后的新候选须重新成包和审阅，不能沿用旧gate。
+## 三模型联合复现
+
+- [V11 实验索引](v11/README.md) 说明 V11、双机 v7 配置和旧 V7 的关系。
+- [813 GiB 双机 B1/B2 基线](v11/v7-nvme/README.md) 提供报告、逐段数据、启动计划、补丁和校验。
+- [五档内存池消融](v11/v7-extreme/README.md) 列出档位、证据和验收状态。
+- [复现 Skills](skills/README.md) 提供从公开仓库验包到准备实机复跑的操作步骤。
+- [其他基线](baselines/) 收录与上述三模型独立维护的参考工件。
+
+模型权重、Store 工件和固定镜像按各实验的说明准备。三个模型的单机历史实验与双机联合基线各自使用自己的版本和数据。
