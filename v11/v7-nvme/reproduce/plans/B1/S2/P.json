@@ -1,0 +1,1999 @@
+{
+  "baseline": "B1",
+  "closure_model": null,
+  "end_release_s": 60,
+  "host_kv_gib": 813,
+  "matrix_sha256": "bd0f56919a0271084e752226ee786931ffbf86cc672d35612cb7aac6948691e9",
+  "protocol": "v6",
+  "qualification": "direct-s2",
+  "role": "P",
+  "run_id": "PD-V6-B1-V7C-S2-20261130T115148Z",
+  "sequence": "S2",
+  "steps": [
+    {
+      "action": "load_safetensors_cold",
+      "measurement": "first_cold_start",
+      "model": "G",
+      "old_model": null,
+      "step": 0
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "D",
+      "old_model": "G",
+      "step": 1
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "K",
+      "old_model": "D",
+      "step": 2
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "D",
+      "old_model": "K",
+      "step": 3
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "G",
+      "old_model": "D",
+      "step": 4
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "K",
+      "old_model": "G",
+      "step": 5
+    },
+    {
+      "action": "start_store_new_worker",
+      "measurement": "switch",
+      "model": "G",
+      "old_model": "K",
+      "step": 6
+    }
+  ],
+  "store_sidecar": {
+    "artifacts": {
+      "D": {
+        "container_path": "/data/pd-v6-store/D",
+        "source": "@@HOST_A735403D409E@@"
+      },
+      "G": {
+        "container_path": "/data/pd-v6-store/G",
+        "source": "@@HOST_B6E19ED07AB9@@"
+      },
+      "K": {
+        "container_path": "/data/pd-v6-store/K",
+        "source": "@@HOST_6F419D8CF292@@"
+      }
+    },
+    "blockers": [],
+    "docker": {
+      "cpus": 12,
+      "ipc": "host",
+      "log_driver": "json-file",
+      "log_options": {
+        "max-file": "3",
+        "max-size": "100m"
+      },
+      "memlock": "-1:-1",
+      "memory": "1056g",
+      "memory_swap": "1056g",
+      "network": "host",
+      "pid": "host",
+      "pids_limit": 2048,
+      "stop_signal": "SIGINT",
+      "user": "@@P_UID_GID@@"
+    },
+    "engine_argv": [
+      "-B",
+      "/control/server.py",
+      "--root",
+      "/data",
+      "--pool",
+      "927712935936",
+      "--chunk",
+      "33554432"
+    ],
+    "environment": {
+      "HOME": "/tmp",
+      "LD_LIBRARY_PATH": "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/opt/sllm-v4/lib/python3.12/site-packages/sllm_store"
+    },
+    "image_id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+    "mounts_ro": [
+      {
+        "source": "@@HOST_187ABA575969@@",
+        "target": "/control/server.py"
+      },
+      {
+        "source": "/etc/passwd",
+        "target": "/etc/passwd"
+      },
+      {
+        "source": "@@HOST_2840619FDB73@@",
+        "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/_checkpoint_store.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "source": "@@HOST_6F419D8CF292@@",
+        "target": "/data/pd-v6-store/K"
+      },
+      {
+        "source": "@@HOST_B6E19ED07AB9@@",
+        "target": "/data/pd-v6-store/G"
+      },
+      {
+        "source": "@@HOST_A735403D409E@@",
+        "target": "/data/pd-v6-store/D"
+      }
+    ],
+    "python": "/opt/sllm-v4/bin/python",
+    "role": "P",
+    "rpc": {
+      "host": "127.0.0.1",
+      "port": 8073
+    }
+  },
+  "store_workers": {
+    "D": {
+      "blockers": [],
+      "checkpoint": "@@HOST_73B9EBEF7A8E@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "config.json": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+          "model.safetensors.index.json": "a3a39b9ccb4e729851922fc9c770f5c5755e7b9d7e96cd02c23f0e12b5e25cb9",
+          "tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+          "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+        },
+        "relative_shard_sizes_sha256": "866c1d6db5e054639d639be47de12f2e0ffac54336bfd62654349f37d520c6b5",
+        "shard_bytes": 864721029744,
+        "shard_count": 64
+      },
+      "checkpoint_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "deadline_env": "V4_B2_STORE_DEADLINE_NS",
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1400g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "attention_config": {
+          "use_fp4_indexer_cache": false
+        },
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.81,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_cache_dtype": "fp8",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-D",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_connector_extra_config": {
+                  "num_threads": 1
+                },
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_both"
+              },
+              {
+                "kv_connector": "LMCacheMPConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.isolated_ipc": false,
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "v4_sleep_worker",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "sllm_v4_b2_inplace",
+        "max_model_len": 131072,
+        "max_num_batched_tokens": 8192,
+        "max_num_seqs": 256,
+        "model": "/mnt/raid/models/DeepSeek-V4-Pro",
+        "model_loader_extra_config": {
+          "identity": {
+            "activation_dtype": "torch.bfloat16",
+            "conversion_id": "store-conversion-20261107T020633Z",
+            "dp": 1,
+            "engine_commit": "132765e3560659ff63ebd236203672e991b70e08",
+            "ep": false,
+            "format": "sllm-v4-pro-raw-v1",
+            "kernel_packages": {
+              "apache-tvm-ffi": "0.1.9",
+              "flashinfer-cubin": "0.6.8.post1",
+              "flashinfer-python": "0.6.8.post1",
+              "tilelang": "0.1.9"
+            },
+            "pp": 1,
+            "source_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+            "state": "before_quantization_postprocessing",
+            "torch_version": "2.11.0+cu130",
+            "tp": 8,
+            "vllm_version": "0.20.1"
+          },
+          "store_path": "/data/pd-v6-store/D"
+        },
+        "pipeline_parallel_size": 1,
+        "port": 25102,
+        "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+        "seed": 20261105,
+        "served_model_name": [
+          "/mnt/raid/models/DeepSeek-V4-Pro"
+        ],
+        "tensor_parallel_size": 8,
+        "tokenizer_mode": "deepseek_v4",
+        "tokenizer_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_v4_worker.PDV4PrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "LD_PRELOAD": "/joint-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "MKL_NUM_THREADS": "1",
+        "NCCL_DEBUG": "INFO",
+        "NCCL_DEBUG_SUBSYS": "INIT,ENV,GRAPH,ALLOC,SHM,NET,P2P",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "NUMBA_DISABLE_JIT": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-store-plugins:/pd-store:/pd-v4-prefill:/pd-v4-common:/v6-timing:/pd-deps/site:/pd-lmc055:/pd-lmcdeps",
+        "SLLM_V11_V4_MARLIN_REBIND": "1",
+        "STORAGE_PATH": "/data",
+        "TILELANG_CACHE_DIR": "/pd-jit/tilelang",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "1024",
+        "UCX_TLS": "rc,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V4_B1_DIRECT_S1_ROLE": "P",
+        "V4_B2_STORE_EXTENSION_SHA256": "bb74697fc2094b1691ab070ac9187fca3c666058587a3371cd96a1642ca01216",
+        "V4_SLEEP_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25632",
+        "VLLM_PLUGINS": "pd_v6_d_store",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+      "model": "D",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_58CB5D129711@@",
+          "target": "/pd-v4-common"
+        },
+        {
+          "source": "@@HOST_C82A9E18AAAE@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_49504B5426D9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py"
+        },
+        {
+          "source": "@@HOST_DC52FF829763@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_27BDC2100570@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/scheduler.py"
+        },
+        {
+          "source": "@@HOST_6538F9BB32C7@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/worker.py"
+        },
+        {
+          "source": "@@HOST_EC41EC0F2D58@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/layerwise.py"
+        },
+        {
+          "source": "@@HOST_69792812C38D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/meta.py"
+        },
+        {
+          "source": "@@HOST_3CF25A704766@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/models/deepseek_v4.py"
+        },
+        {
+          "source": "@@HOST_504AA0D611C5@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_source_pins.json"
+        },
+        {
+          "source": "@@HOST_4BADC9FF13F4@@",
+          "target": "/pd-v4-prefill"
+        },
+        {
+          "source": "@@HOST_A0EFDF6D08D7@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_sleep_worker.py"
+        },
+        {
+          "source": "@@HOST_4B9FD836D32A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/device_allocator/cumem.py"
+        },
+        {
+          "source": "@@HOST_8728DEA1AA8E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py"
+        },
+        {
+          "source": "@@HOST_86C9F5A760A6@@",
+          "target": "/joint-cumem.so"
+        },
+        {
+          "source": "@@HOST_AFEB5772507B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_73B9EBEF7A8E@@",
+          "target": "/mnt/raid/models/DeepSeek-V4-Pro"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_7FB546B34AA7@@",
+          "target": "/pd-deps"
+        },
+        {
+          "source": "@@HOST_F630BEF4D806@@",
+          "target": "/pd-lmc055"
+        },
+        {
+          "source": "@@HOST_0DEF7227088D@@",
+          "target": "/pd-lmcdeps"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        },
+        {
+          "source": "@@HOST_3FE389A71CBD@@",
+          "target": "/pd-store"
+        },
+        {
+          "source": "@@HOST_B27B9D7C6CF7@@",
+          "target": "/pd-store-plugins"
+        },
+        {
+          "source": "@@HOST_A735403D409E@@",
+          "target": "/data/pd-v6-store/D"
+        },
+        {
+          "sha256": "6d102dbbf1ce6f0229d51b959cc5cbf86bfedbc689403c52c2af383cafff3bcd",
+          "source": "@@HOST_44EBA6FD905F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/__init__.py"
+        },
+        {
+          "sha256": "a4cc2919322a54a8b1870c37ceb166aeb80ce83349c91988bd6b91021fab6671",
+          "source": "@@HOST_7E57091677BF@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/cli.py"
+        },
+        {
+          "sha256": "dd235a50b5f7f93f768c1aab5dcd44c40f6e7ed0d99a14cd08b7c632d15b7348",
+          "source": "@@HOST_0EC5EA86FCF3@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/client.py"
+        },
+        {
+          "sha256": "d15e8888b8c04230f958d71c2f731acdaed97ea4d78dc1a2c7b0f4ec7238c4de",
+          "source": "@@HOST_03C613F7E91D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/device_map_utils.py"
+        },
+        {
+          "sha256": "4b0ba0e345f8b2000ec67cb90eaa96269e2dcbb504ca98e054e0c0d1ce517566",
+          "source": "@@HOST_FA4B83C5C6AA@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/event_trace.py"
+        },
+        {
+          "sha256": "d4b2f8c86f7fb4ff24b6bee7dbdddc34f74e1a4ef05f66cc629e920adedd0cbb",
+          "source": "@@HOST_F9B5583CCCD8@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/logger.py"
+        },
+        {
+          "sha256": "20620480e65c685d662bee70a09650f59716631040327c5936736756558929ed",
+          "source": "@@HOST_00BBFFF621E4@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/server.py"
+        },
+        {
+          "sha256": "1b9f558e5d852af60183fefbc36c37a58026068c0a18457c5c537504c0da60c1",
+          "source": "@@HOST_FEF17F19AED9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/torch.py"
+        },
+        {
+          "sha256": "18d68da0918db01e5cafe2c2caeaeb7f5da637c9f4bf0f9e27c750bc37b99b36",
+          "source": "@@HOST_1556262FE92D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/transformers.py"
+        },
+        {
+          "sha256": "d27c230cdfd9041982c40d1588da0eebd186d496e970184e974f4c7fbf118afe",
+          "source": "@@HOST_90388DB636EE@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/utils.py"
+        },
+        {
+          "sha256": "fd895fdb89ddd00d822e2ee5601505d949601c4d4410f4c1c4c18ef4d5e73a4e",
+          "source": "@@HOST_52EBDC48272B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_convert.py"
+        },
+        {
+          "sha256": "2cf3da95f80f356c55bb799df8d6467fd123f50368bf3f81caebb4099fff2d77",
+          "source": "@@HOST_24FDB343FD63@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_export_worker.py"
+        },
+        {
+          "sha256": "fed8e70eaf43aa3d7fa791a545050d90a7eab4cd5fd12db17e25bf70978cc3fa",
+          "source": "@@HOST_F0D2BD4E30A6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_grouped_state.py"
+        },
+        {
+          "sha256": "9ea476cd415fbbcf951cab277501e7161bb05f306e6bed012c76a342675d5b9c",
+          "source": "@@HOST_8366191F77B6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_service.py"
+        },
+        {
+          "sha256": "e485c378b6dc413364c297adb74702dbeebf6fd351a061a01d1f1fcb40225bb0",
+          "source": "@@HOST_90118687D5D2@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_state.py"
+        },
+        {
+          "sha256": "78ee825b13f92fe262391e520915bfb72d17610781fb8b8551f4d4c1ef8aed1e",
+          "source": "@@HOST_934B40B5DF9A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_trace.py"
+        },
+        {
+          "sha256": "a72ed25f88e5cf4a95d98e75cba3ec81841a497c7e573a52dc0cbfff4c10d048",
+          "source": "@@HOST_E7BD718697B9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_v4_loader.py"
+        },
+        {
+          "sha256": "6d102dbbf1ce6f0229d51b959cc5cbf86bfedbc689403c52c2af383cafff3bcd",
+          "source": "@@HOST_8EBC5EDF366A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/__init__.py"
+        },
+        {
+          "sha256": "c88ff337ac8b12ad8360f9e7c1ac02b8585ebd2599f5a609bd03ac0c6ad470e0",
+          "source": "@@HOST_2A917AD6D4B2@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/storage_pb2.py"
+        },
+        {
+          "sha256": "ce9841b2da55bfa10ef68ce7eccaee0b06d546cdbd6a0034e8409c2c869ab4a5",
+          "source": "@@HOST_725CA5A7183F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/storage_pb2_grpc.py"
+        },
+        {
+          "sha256": "91dd1ffc01a3d7c6f46f08ff0d0972957a7e27a11a60d69393309c3256e298b5",
+          "source": "@@HOST_555AB61E3DE6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_glm20_loader.py"
+        },
+        {
+          "sha256": "a530e1bd313c849162194f4dcda2f6413f0a28f81b3f097bd58a6ae1ea598a45",
+          "source": "@@HOST_54BA6085B04D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_kimi20_loader.py"
+        },
+        {
+          "sha256": "c5cc06ac5a5077a6e0227ad20fe5aa8b36f8d1cedfe31af8983601b0a8ebd7c0",
+          "source": "@@HOST_52E5FAC39EA5@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_trace.py"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_BB83CD7748C7@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/opt/sllm-v4/bin/python",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ],
+      "store_artifact": {
+        "load_format": "sllm_v4_b2_inplace",
+        "logical": "/data/pd-v6-store/D",
+        "path": "@@HOST_A735403D409E@@"
+      }
+    },
+    "G": {
+      "blockers": [],
+      "checkpoint": "@@HOST_17D2E19874E6@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "chat_template.jinja": "3740abcea51c45830cb3ca562084ad5fb2ef53589376f73332e9886f93ade41c",
+          "config.json": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "generation_config.json": "ac76b43d8683d3b930126870fc8be73d8679308fe752fa1f381096d8354f6a55",
+          "model.safetensors.index.json": "e0fe7f28c1f853d4824e4d796374e3dacf1fe470988773952c79b063768134bf",
+          "tokenizer.json": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
+          "tokenizer_config.json": "98b1271574f41abf89427ae2dda030d94dc9478f0edc5a8bd240db213c6fd5fc"
+        },
+        "relative_shard_sizes_sha256": "8c26957c785987b1d64dc3d3ecfcca5f0baffd49472f242b8b0d368a2dea7284",
+        "shard_bytes": 755632050320,
+        "shard_count": 141
+      },
+      "checkpoint_revision": "aca966e4e02791568aa6a4ced368624b3d897f42",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "deadline_env": "GLM53_DEADLINE_NS",
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1664g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.72,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_cache_dtype": "fp8",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-G",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_connector_extra_config": {
+                  "num_threads": 1
+                },
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_producer"
+              },
+              {
+                "kv_connector": "SleepLMCacheConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "glm53_sleep_connector",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "sllm_glm53_b2_inplace",
+        "max_model_len": 65536,
+        "max_num_batched_tokens": 16384,
+        "max_num_seqs": 256,
+        "model": "/mnt/raid/models/GLM-5.3",
+        "model_loader_extra_config": {
+          "identity": {
+            "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+            "e8m0": true,
+            "extension_sha256": "8e48c21ae5c08ed40320a8c2edad2c65b48ab1288da57322be5cabeb22184043",
+            "format": "sllm-glm53-fp8-raw-v1",
+            "image": "sha256:d076d77d8dade699041dbcb6bb989a058e51b532e6367f13f80b5a4e63ee5c53",
+            "loader_sha256": "baac27e6e1da6c57135742c049a62ef74b3f0de4c475314810a0c07f90c7ec65",
+            "pp": 1,
+            "revision": "aca966e4e02791568aa6a4ced368624b3d897f42",
+            "torch": "2.13.0+cu130",
+            "tp": 8,
+            "vllm": "0.30.0"
+          },
+          "store": "/data/pd-v6-store/G"
+        },
+        "pipeline_parallel_size": 1,
+        "port": 25101,
+        "safetensors_load_strategy": "lazy",
+        "seed": 20261024,
+        "served_model_name": [
+          "/mnt/raid/models/GLM-5.3"
+        ],
+        "tensor_parallel_size": 8,
+        "tokenizer": "/mnt/raid/models/GLM-5.3",
+        "tokenizer_mode": "auto",
+        "trust_remote_code": false,
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_glm53_worker.PDGLM53PrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "GLM53_SLEEP_FD_SOCKET": "/joint-ipc/kv.sock",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "LD_PRELOAD": "/control-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "NCCL_ALGO": "allreduce:tree",
+        "NCCL_IB_DISABLE": "1",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_GLM53_UCX_FOUR_RAILS": "1",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-store-plugins:/pd-store:/pd-store-bridge:/pd-glm:/v6-timing",
+        "STORAGE_PATH": "/data",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_GPU_DIRECT_RDMA": "yes",
+        "UCX_IB_REG_MT_THRESH": "inf",
+        "UCX_IB_REG_RETRY_CNT": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_MEMTYPE_REG_WHOLE_ALLOC_TYPES": "",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "0",
+        "UCX_TLS": "rc_mlx5,ud_mlx5:aux,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V11_B2_LMCACHE_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25616",
+        "VLLM_PLUGINS": "pd_v6_g_store",
+        "VLLM_USE_DEEP_GEMM_E8M0": "1",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:d076d77d8dade699041dbcb6bb989a058e51b532e6367f13f80b5a4e63ee5c53",
+      "model": "G",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_F5260779CD2C@@",
+          "target": "/usr/local/lib/python3.12/dist-packages"
+        },
+        {
+          "source": "@@HOST_8F272D866CAA@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py"
+        },
+        {
+          "source": "@@HOST_79598FABA153@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+        },
+        {
+          "source": "@@HOST_6374FFD379C3@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_4EF77DC6B871@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py"
+        },
+        {
+          "source": "@@HOST_E4627EE41BC1@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py"
+        },
+        {
+          "source": "@@HOST_B0AD6B374D86@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py"
+        },
+        {
+          "source": "@@HOST_5CB0648FD2DC@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_236E853E82A1@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/base_loader.py"
+        },
+        {
+          "source": "@@HOST_6499E724739A@@",
+          "target": "/pd-glm"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_17D2E19874E6@@",
+          "target": "/mnt/raid/models/GLM-5.3"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_B7B0BA3E27CB@@",
+          "target": "/control-cumem.so"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        },
+        {
+          "source": "@@HOST_3FE389A71CBD@@",
+          "target": "/pd-store"
+        },
+        {
+          "source": "@@HOST_B27B9D7C6CF7@@",
+          "target": "/pd-store-plugins"
+        },
+        {
+          "source": "@@HOST_B6E19ED07AB9@@",
+          "target": "/data/pd-v6-store/G"
+        },
+        {
+          "source": "@@HOST_7B41EED88F95@@",
+          "target": "/pd-store-bridge"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_8946025F5C7D@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/usr/bin/python3",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ],
+      "store_artifact": {
+        "load_format": "sllm_glm53_b2_inplace",
+        "logical": "/data/pd-v6-store/G",
+        "path": "@@HOST_B6E19ED07AB9@@"
+      }
+    },
+    "K": {
+      "blockers": [],
+      "checkpoint": "@@HOST_20C64E82297C@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "config.json": "85825ca6e18cbe539eb83ee09eedfb3f4222265929f06e9f535a6d9364f55899",
+          "model.safetensors.index.json": "00a982d005d6e39b25cfcb379a7e6d57f393fc0346e70892ea4271c259c0d1e3",
+          "tokenizer_config.json": "12fcab43d2b6068f46769f5ff373960bf7c17a94d7abbc50e2491306b2f6cf58"
+        },
+        "relative_shard_sizes_sha256": "341ba34c2062a467a5cb29939c09efbc9e561e89d3c80ced76621c03d7611593",
+        "shard_bytes": 595177988208,
+        "shard_count": 64
+      },
+      "checkpoint_revision": "7eb5002f6aadc958aed6a9177b7ed26bb94011bb",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "deadline_env": "V11_B2_DEADLINE_NS",
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1664g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_auto_tool_choice": true,
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.72,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-K",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_both"
+              },
+              {
+                "kv_connector": "KimiSleepLMCacheConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.isolated_ipc": false,
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "kimi_sleep_connector",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "sllm_kimi26_b2_postprocessed_inplace",
+        "max_model_len": 262144,
+        "max_num_batched_tokens": 16384,
+        "max_num_seqs": 256,
+        "mm_encoder_tp_mode": "data",
+        "model": "/mnt/raid/models/Kimi-K2.6",
+        "model_loader_extra_config": {
+          "store": "/data/pd-v6-store/K"
+        },
+        "pipeline_parallel_size": 1,
+        "port": 25100,
+        "reasoning_parser": "kimi_k2",
+        "seed": 0,
+        "served_model_name": [
+          "/mnt/raid/models/Kimi-K2.6"
+        ],
+        "tensor_parallel_size": 8,
+        "tool_call_parser": "kimi_k2",
+        "trust_remote_code": true,
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_kimi_p_worker.PDKimiPrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "KIMI_B1_TP_INIT_WATCHDOG": "1",
+        "LD_PRELOAD": "/joint-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "NUMBA_DISABLE_JIT": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_KIMI_V7_FOUR_RAILS": "1",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-store-plugins:/pd-store:/pd-support:/v6-timing:/pd-deps/site:/pd-lmc055:/pd-lmcdeps",
+        "STORAGE_PATH": "/data",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "1024",
+        "UCX_TLS": "rc,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V11_B2_LMCACHE_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25600",
+        "VLLM_PLUGINS": "pd_v6_k_store",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+      "model": "K",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_293B0301FAB9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16_marlin.py"
+        },
+        {
+          "source": "@@HOST_1E362457F7D1@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/layerwise.py"
+        },
+        {
+          "source": "@@HOST_E0A9B1CB600E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/meta.py"
+        },
+        {
+          "source": "@@HOST_3A3CBADCEF71@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/types.py"
+        },
+        {
+          "source": "@@HOST_E16F5602D178@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_8356F9DF771B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py"
+        },
+        {
+          "source": "@@HOST_1770F6872590@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_AEB9DC778C2F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/scheduler.py"
+        },
+        {
+          "source": "@@HOST_E1B478CE909D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/worker.py"
+        },
+        {
+          "source": "@@HOST_BB190EF37F06@@",
+          "target": "/pd-support"
+        },
+        {
+          "source": "@@HOST_5E95C10E849B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/device_allocator/cumem.py"
+        },
+        {
+          "source": "@@HOST_8728DEA1AA8E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py"
+        },
+        {
+          "source": "@@HOST_2A8AE2A1FF00@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_sleep_worker.py"
+        },
+        {
+          "source": "@@HOST_AFEB5772507B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_20C64E82297C@@",
+          "target": "/mnt/raid/models/Kimi-K2.6"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_7FB546B34AA7@@",
+          "target": "/pd-deps"
+        },
+        {
+          "source": "@@HOST_F630BEF4D806@@",
+          "target": "/pd-lmc055"
+        },
+        {
+          "source": "@@HOST_0DEF7227088D@@",
+          "target": "/pd-lmcdeps"
+        },
+        {
+          "source": "@@HOST_B7B0BA3E27CB@@",
+          "target": "/joint-cumem.so"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        },
+        {
+          "source": "@@HOST_3FE389A71CBD@@",
+          "target": "/pd-store"
+        },
+        {
+          "source": "@@HOST_B27B9D7C6CF7@@",
+          "target": "/pd-store-plugins"
+        },
+        {
+          "source": "@@HOST_6F419D8CF292@@",
+          "target": "/data/pd-v6-store/K"
+        },
+        {
+          "sha256": "6d102dbbf1ce6f0229d51b959cc5cbf86bfedbc689403c52c2af383cafff3bcd",
+          "source": "@@HOST_44EBA6FD905F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/__init__.py"
+        },
+        {
+          "sha256": "a4cc2919322a54a8b1870c37ceb166aeb80ce83349c91988bd6b91021fab6671",
+          "source": "@@HOST_7E57091677BF@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/cli.py"
+        },
+        {
+          "sha256": "dd235a50b5f7f93f768c1aab5dcd44c40f6e7ed0d99a14cd08b7c632d15b7348",
+          "source": "@@HOST_0EC5EA86FCF3@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/client.py"
+        },
+        {
+          "sha256": "d15e8888b8c04230f958d71c2f731acdaed97ea4d78dc1a2c7b0f4ec7238c4de",
+          "source": "@@HOST_03C613F7E91D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/device_map_utils.py"
+        },
+        {
+          "sha256": "4b0ba0e345f8b2000ec67cb90eaa96269e2dcbb504ca98e054e0c0d1ce517566",
+          "source": "@@HOST_FA4B83C5C6AA@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/event_trace.py"
+        },
+        {
+          "sha256": "d4b2f8c86f7fb4ff24b6bee7dbdddc34f74e1a4ef05f66cc629e920adedd0cbb",
+          "source": "@@HOST_F9B5583CCCD8@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/logger.py"
+        },
+        {
+          "sha256": "20620480e65c685d662bee70a09650f59716631040327c5936736756558929ed",
+          "source": "@@HOST_00BBFFF621E4@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/server.py"
+        },
+        {
+          "sha256": "1b9f558e5d852af60183fefbc36c37a58026068c0a18457c5c537504c0da60c1",
+          "source": "@@HOST_FEF17F19AED9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/torch.py"
+        },
+        {
+          "sha256": "18d68da0918db01e5cafe2c2caeaeb7f5da637c9f4bf0f9e27c750bc37b99b36",
+          "source": "@@HOST_1556262FE92D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/transformers.py"
+        },
+        {
+          "sha256": "d27c230cdfd9041982c40d1588da0eebd186d496e970184e974f4c7fbf118afe",
+          "source": "@@HOST_90388DB636EE@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/utils.py"
+        },
+        {
+          "sha256": "fd895fdb89ddd00d822e2ee5601505d949601c4d4410f4c1c4c18ef4d5e73a4e",
+          "source": "@@HOST_52EBDC48272B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_convert.py"
+        },
+        {
+          "sha256": "2cf3da95f80f356c55bb799df8d6467fd123f50368bf3f81caebb4099fff2d77",
+          "source": "@@HOST_24FDB343FD63@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_export_worker.py"
+        },
+        {
+          "sha256": "fed8e70eaf43aa3d7fa791a545050d90a7eab4cd5fd12db17e25bf70978cc3fa",
+          "source": "@@HOST_F0D2BD4E30A6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_grouped_state.py"
+        },
+        {
+          "sha256": "9ea476cd415fbbcf951cab277501e7161bb05f306e6bed012c76a342675d5b9c",
+          "source": "@@HOST_8366191F77B6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_service.py"
+        },
+        {
+          "sha256": "e485c378b6dc413364c297adb74702dbeebf6fd351a061a01d1f1fcb40225bb0",
+          "source": "@@HOST_90118687D5D2@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_state.py"
+        },
+        {
+          "sha256": "78ee825b13f92fe262391e520915bfb72d17610781fb8b8551f4d4c1ef8aed1e",
+          "source": "@@HOST_934B40B5DF9A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_trace.py"
+        },
+        {
+          "sha256": "ff8dce9e6f1c8ff74c26152f9fded56345a0d204610a7e44e93d0f4166d8bc75",
+          "source": "@@HOST_1F8D0D4CA3CC@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_v4_loader.py"
+        },
+        {
+          "sha256": "6d102dbbf1ce6f0229d51b959cc5cbf86bfedbc689403c52c2af383cafff3bcd",
+          "source": "@@HOST_8EBC5EDF366A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/__init__.py"
+        },
+        {
+          "sha256": "c88ff337ac8b12ad8360f9e7c1ac02b8585ebd2599f5a609bd03ac0c6ad470e0",
+          "source": "@@HOST_2A917AD6D4B2@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/storage_pb2.py"
+        },
+        {
+          "sha256": "ce9841b2da55bfa10ef68ce7eccaee0b06d546cdbd6a0034e8409c2c869ab4a5",
+          "source": "@@HOST_725CA5A7183F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/proto/storage_pb2_grpc.py"
+        },
+        {
+          "sha256": "91dd1ffc01a3d7c6f46f08ff0d0972957a7e27a11a60d69393309c3256e298b5",
+          "source": "@@HOST_555AB61E3DE6@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_glm20_loader.py"
+        },
+        {
+          "sha256": "a530e1bd313c849162194f4dcda2f6413f0a28f81b3f097bd58a6ae1ea598a45",
+          "source": "@@HOST_54BA6085B04D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/vllm_kimi20_loader.py"
+        },
+        {
+          "sha256": "c5cc06ac5a5077a6e0227ad20fe5aa8b36f8d1cedfe31af8983601b0a8ebd7c0",
+          "source": "@@HOST_52E5FAC39EA5@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_trace.py"
+        },
+        {
+          "source": "@@HOST_200AD703B38D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_source_pins.json"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_83A980CBB4E5@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/opt/sllm-v4/bin/python",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ],
+      "store_artifact": {
+        "load_format": "sllm_kimi26_b2_postprocessed_inplace",
+        "logical": "/data/pd-v6-store/K",
+        "path": "@@HOST_6F419D8CF292@@"
+      }
+    }
+  },
+  "v7_b1_store_paths": {
+    "D": {
+      "D": "@@HOST_CA1BC55B7A10@@",
+      "P": "@@HOST_A735403D409E@@"
+    },
+    "G": {
+      "D": "@@HOST_AA77DED06883@@",
+      "P": "@@HOST_B6E19ED07AB9@@"
+    },
+    "K": {
+      "D": "@@HOST_D4A27C9F2620@@",
+      "P": "@@HOST_6F419D8CF292@@"
+    }
+  },
+  "v7_b2_closure_checks": {},
+  "v7_b2_handoff": {},
+  "v7_config_lock_sha256": null,
+  "weight_store_gib": 864,
+  "worker_inputs_sha256": "bf85f080eda5e64e52d13bb1b0045b7f39b6a0a0f2764619266ef5299c4bb55b",
+  "workers": {
+    "D": {
+      "blockers": [],
+      "checkpoint": "@@HOST_73B9EBEF7A8E@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "config.json": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+          "model.safetensors.index.json": "a3a39b9ccb4e729851922fc9c770f5c5755e7b9d7e96cd02c23f0e12b5e25cb9",
+          "tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+          "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+        },
+        "relative_shard_sizes_sha256": "866c1d6db5e054639d639be47de12f2e0ffac54336bfd62654349f37d520c6b5",
+        "shard_bytes": 864721029744,
+        "shard_count": 64
+      },
+      "checkpoint_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1400g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "attention_config": {
+          "use_fp4_indexer_cache": false
+        },
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.81,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_cache_dtype": "fp8",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-D",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_connector_extra_config": {
+                  "num_threads": 1
+                },
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_both"
+              },
+              {
+                "kv_connector": "LMCacheMPConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.isolated_ipc": false,
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "v4_sleep_worker",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "safetensors",
+        "max_model_len": 131072,
+        "max_num_batched_tokens": 8192,
+        "max_num_seqs": 256,
+        "model": "/mnt/raid/models/DeepSeek-V4-Pro",
+        "pipeline_parallel_size": 1,
+        "port": 25102,
+        "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+        "seed": 20261105,
+        "served_model_name": [
+          "/mnt/raid/models/DeepSeek-V4-Pro"
+        ],
+        "tensor_parallel_size": 8,
+        "tokenizer_mode": "deepseek_v4",
+        "tokenizer_revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_v4_worker.PDV4PrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "LD_PRELOAD": "/joint-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "NUMBA_DISABLE_JIT": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-v4-prefill:/pd-v4-common:/v6-timing:/pd-deps/site:/pd-lmc055:/pd-lmcdeps",
+        "SLLM_V11_V4_MARLIN_REBIND": "1",
+        "TILELANG_CACHE_DIR": "/pd-jit/tilelang",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "1024",
+        "UCX_TLS": "rc,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V4_SLEEP_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25632",
+        "VLLM_PLUGINS": "",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+      "model": "D",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_58CB5D129711@@",
+          "target": "/pd-v4-common"
+        },
+        {
+          "source": "@@HOST_C82A9E18AAAE@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_49504B5426D9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py"
+        },
+        {
+          "source": "@@HOST_DC52FF829763@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_27BDC2100570@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/scheduler.py"
+        },
+        {
+          "source": "@@HOST_6538F9BB32C7@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/worker.py"
+        },
+        {
+          "source": "@@HOST_EC41EC0F2D58@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/layerwise.py"
+        },
+        {
+          "source": "@@HOST_69792812C38D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/meta.py"
+        },
+        {
+          "source": "@@HOST_3CF25A704766@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/models/deepseek_v4.py"
+        },
+        {
+          "source": "@@HOST_EE8A2568A333@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v4_source_pins.json"
+        },
+        {
+          "source": "@@HOST_4BADC9FF13F4@@",
+          "target": "/pd-v4-prefill"
+        },
+        {
+          "source": "@@HOST_A0EFDF6D08D7@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_sleep_worker.py"
+        },
+        {
+          "source": "@@HOST_4B9FD836D32A@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/device_allocator/cumem.py"
+        },
+        {
+          "source": "@@HOST_8728DEA1AA8E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py"
+        },
+        {
+          "source": "@@HOST_86C9F5A760A6@@",
+          "target": "/joint-cumem.so"
+        },
+        {
+          "source": "@@HOST_AFEB5772507B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_73B9EBEF7A8E@@",
+          "target": "/mnt/raid/models/DeepSeek-V4-Pro"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_7FB546B34AA7@@",
+          "target": "/pd-deps"
+        },
+        {
+          "source": "@@HOST_F630BEF4D806@@",
+          "target": "/pd-lmc055"
+        },
+        {
+          "source": "@@HOST_0DEF7227088D@@",
+          "target": "/pd-lmcdeps"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_BB83CD7748C7@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/opt/sllm-v4/bin/python",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ]
+    },
+    "G": {
+      "blockers": [],
+      "checkpoint": "@@HOST_17D2E19874E6@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "chat_template.jinja": "3740abcea51c45830cb3ca562084ad5fb2ef53589376f73332e9886f93ade41c",
+          "config.json": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+          "generation_config.json": "ac76b43d8683d3b930126870fc8be73d8679308fe752fa1f381096d8354f6a55",
+          "model.safetensors.index.json": "e0fe7f28c1f853d4824e4d796374e3dacf1fe470988773952c79b063768134bf",
+          "tokenizer.json": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d",
+          "tokenizer_config.json": "98b1271574f41abf89427ae2dda030d94dc9478f0edc5a8bd240db213c6fd5fc"
+        },
+        "relative_shard_sizes_sha256": "8c26957c785987b1d64dc3d3ecfcca5f0baffd49472f242b8b0d368a2dea7284",
+        "shard_bytes": 755632050320,
+        "shard_count": 141
+      },
+      "checkpoint_revision": "aca966e4e02791568aa6a4ced368624b3d897f42",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1664g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.72,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_cache_dtype": "fp8",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-G",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_connector_extra_config": {
+                  "num_threads": 1
+                },
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_producer"
+              },
+              {
+                "kv_connector": "SleepLMCacheConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "glm53_sleep_connector",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "safetensors",
+        "max_model_len": 65536,
+        "max_num_batched_tokens": 16384,
+        "max_num_seqs": 256,
+        "model": "/mnt/raid/models/GLM-5.3",
+        "pipeline_parallel_size": 1,
+        "port": 25101,
+        "safetensors_load_strategy": "lazy",
+        "seed": 20261024,
+        "served_model_name": [
+          "/mnt/raid/models/GLM-5.3"
+        ],
+        "tensor_parallel_size": 8,
+        "tokenizer": "/mnt/raid/models/GLM-5.3",
+        "tokenizer_mode": "auto",
+        "trust_remote_code": false,
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_glm53_worker.PDGLM53PrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "GLM53_SLEEP_FD_SOCKET": "/joint-ipc/kv.sock",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "LD_PRELOAD": "/control-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "NCCL_ALGO": "allreduce:tree",
+        "NCCL_IB_DISABLE": "1",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_GLM53_UCX_FOUR_RAILS": "1",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-glm:/v6-timing",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_GPU_DIRECT_RDMA": "yes",
+        "UCX_IB_REG_MT_THRESH": "inf",
+        "UCX_IB_REG_RETRY_CNT": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_MEMTYPE_REG_WHOLE_ALLOC_TYPES": "",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "0",
+        "UCX_TLS": "rc_mlx5,ud_mlx5:aux,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V11_B2_LMCACHE_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25616",
+        "VLLM_PLUGINS": "",
+        "VLLM_USE_DEEP_GEMM_E8M0": "1",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:d076d77d8dade699041dbcb6bb989a058e51b532e6367f13f80b5a4e63ee5c53",
+      "model": "G",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_F5260779CD2C@@",
+          "target": "/usr/local/lib/python3.12/dist-packages"
+        },
+        {
+          "source": "@@HOST_8F272D866CAA@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py"
+        },
+        {
+          "source": "@@HOST_79598FABA153@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+        },
+        {
+          "source": "@@HOST_6374FFD379C3@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_4EF77DC6B871@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py"
+        },
+        {
+          "source": "@@HOST_E4627EE41BC1@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py"
+        },
+        {
+          "source": "@@HOST_B0AD6B374D86@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/launchers/api_server/entry.py"
+        },
+        {
+          "source": "@@HOST_5CB0648FD2DC@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_236E853E82A1@@",
+          "target": "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/base_loader.py"
+        },
+        {
+          "source": "@@HOST_6499E724739A@@",
+          "target": "/pd-glm"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_17D2E19874E6@@",
+          "target": "/mnt/raid/models/GLM-5.3"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_B7B0BA3E27CB@@",
+          "target": "/control-cumem.so"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_8946025F5C7D@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/usr/bin/python3",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ]
+    },
+    "K": {
+      "blockers": [],
+      "checkpoint": "@@HOST_20C64E82297C@@",
+      "checkpoint_identity": {
+        "metadata_sha256": {
+          "config.json": "85825ca6e18cbe539eb83ee09eedfb3f4222265929f06e9f535a6d9364f55899",
+          "model.safetensors.index.json": "00a982d005d6e39b25cfcb379a7e6d57f393fc0346e70892ea4271c259c0d1e3",
+          "tokenizer_config.json": "12fcab43d2b6068f46769f5ff373960bf7c17a94d7abbc50e2491306b2f6cf58"
+        },
+        "relative_shard_sizes_sha256": "341ba34c2062a467a5cb29939c09efbc9e561e89d3c80ced76621c03d7611593",
+        "shard_bytes": 595177988208,
+        "shard_count": 64
+      },
+      "checkpoint_revision": "7eb5002f6aadc958aed6a9177b7ed26bb94011bb",
+      "cold_timing_sha256": {
+        "pd_cold_timing.py": "56cae1c3806c4995ae245db694cf83d4f3dd7aef028e294821a58c4c88a5f613",
+        "pd_cold_worker.py": "b68c127fb2a1a69219c44ad6522ba0927564c631881b7a51b25187b885e1e99b"
+      },
+      "docker": {
+        "cpus": 32,
+        "ipc": "host",
+        "log_driver": "json-file",
+        "log_options": {
+          "max-file": "3",
+          "max-size": "100m"
+        },
+        "memlock": "memlock=-1:-1",
+        "memory": "1664g",
+        "network": "host",
+        "user": "@@P_UID_GID@@"
+      },
+      "engine": {
+        "compilation_config": {
+          "cudagraph_mode": "NONE"
+        },
+        "data_parallel_size": 1,
+        "disable_hybrid_kv_cache_manager": false,
+        "distributed_executor_backend": "mp",
+        "dtype": "bfloat16",
+        "enable_auto_tool_choice": true,
+        "enable_expert_parallel": false,
+        "enable_prefix_caching": true,
+        "enable_request_id_headers": true,
+        "enable_sleep_mode": true,
+        "enforce_eager": false,
+        "gpu_memory_utilization": 0.72,
+        "host": "@@P_HOST_ADDRESS@@",
+        "kv_transfer_config": {
+          "engine_id": "PD-V6-B1-V7C-S2-20261130T115148Z-P-K",
+          "kv_buffer_device": "cuda",
+          "kv_connector": "MultiConnector",
+          "kv_connector_extra_config": {
+            "connectors": [
+              {
+                "kv_buffer_device": "cuda",
+                "kv_connector": "NixlConnector",
+                "kv_load_failure_policy": "fail",
+                "kv_role": "kv_both"
+              },
+              {
+                "kv_connector": "KimiSleepLMCacheConnector",
+                "kv_connector_extra_config": {
+                  "lmcache.mp.isolated_ipc": false,
+                  "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+                  "lmcache.mp.server_urls": [
+                    "tcp://127.0.0.1:18555"
+                  ],
+                  "lmcache.mp.use_vmm_api": true
+                },
+                "kv_connector_module_path": "kimi_sleep_connector",
+                "kv_role": "kv_both"
+              }
+            ]
+          },
+          "kv_load_failure_policy": "fail",
+          "kv_role": "kv_both"
+        },
+        "load_format": "safetensors",
+        "max_model_len": 262144,
+        "max_num_batched_tokens": 16384,
+        "max_num_seqs": 256,
+        "mm_encoder_tp_mode": "data",
+        "model": "/mnt/raid/models/Kimi-K2.6",
+        "pipeline_parallel_size": 1,
+        "port": 25100,
+        "reasoning_parser": "kimi_k2",
+        "seed": 0,
+        "served_model_name": [
+          "/mnt/raid/models/Kimi-K2.6"
+        ],
+        "tensor_parallel_size": 8,
+        "tool_call_parser": "kimi_k2",
+        "trust_remote_code": true,
+        "worker_cls": "pd_cold_worker.TimedWorker",
+        "worker_extension_cls": "pd_kimi_p_worker.PDKimiPrefillWorkerExtension"
+      },
+      "environment": {
+        "CUDA_CACHE_PATH": "/pd-jit/cuda",
+        "FLASHINFER_WORKSPACE_BASE": "/pd-jit/flashinfer",
+        "HF_HOME": "/output/cache/hf",
+        "HF_HUB_OFFLINE": "1",
+        "HOME": "/output",
+        "LD_PRELOAD": "/joint-cumem.so",
+        "LMCACHE_MP_TRANSFER_MODE": "lmcache_driven",
+        "LOGNAME": "boyjiang",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_CACHE_DIR": "/tmp/numba-cache",
+        "NUMBA_DISABLE_JIT": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PD_1C_CONTROL_SOCKET": "/pd-run/control/engine.sock",
+        "PD_KIMI_V7_FOUR_RAILS": "1",
+        "PD_V7_GRAPH_TRACE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/pd-support:/v6-timing:/pd-deps/site:/pd-lmc055:/pd-lmcdeps",
+        "TORCHINDUCTOR_CACHE_DIR": "/pd-jit/inductor",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TRITON_CACHE_DIR": "/pd-jit/triton",
+        "UCX_IB_GID_INDEX": "3",
+        "UCX_IB_ROCE_REACHABILITY_MODE": "route",
+        "UCX_LOG_LEVEL": "info",
+        "UCX_MAX_RNDV_RAILS": "1",
+        "UCX_NET_DEVICES": "mlx5_1:1",
+        "UCX_RCACHE_MAX_UNRELEASED": "1024",
+        "UCX_TLS": "rc,self,cuda_copy,cuda_ipc",
+        "USER": "boyjiang",
+        "V11_B2_LMCACHE_FD_SOCKET": "/joint-ipc/kv.sock",
+        "VLLM_CACHE_ROOT": "/pd-jit/vllm",
+        "VLLM_DISABLE_REQUEST_ID_RANDOMIZATION": "1",
+        "VLLM_HOST_IP": "@@P_HOST_ADDRESS@@",
+        "VLLM_LOGGING_LEVEL": "DEBUG",
+        "VLLM_NIXL_SIDE_CHANNEL_HOST": "@@P_HOST_ADDRESS@@",
+        "VLLM_NIXL_SIDE_CHANNEL_PORT": "25600",
+        "VLLM_PLUGINS": "",
+        "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+        "XDG_CACHE_HOME": "/pd-jit/xdg"
+      },
+      "image_id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+      "model": "K",
+      "mounts_ro": [
+        {
+          "source": "@@HOST_293B0301FAB9@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16_marlin.py"
+        },
+        {
+          "source": "@@HOST_1E362457F7D1@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/layerwise.py"
+        },
+        {
+          "source": "@@HOST_E0A9B1CB600E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/meta.py"
+        },
+        {
+          "source": "@@HOST_3A3CBADCEF71@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/types.py"
+        },
+        {
+          "source": "@@HOST_E16F5602D178@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/engine/core.py"
+        },
+        {
+          "source": "@@HOST_8356F9DF771B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py"
+        },
+        {
+          "source": "@@HOST_1770F6872590@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+        },
+        {
+          "source": "@@HOST_AEB9DC778C2F@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/scheduler.py"
+        },
+        {
+          "source": "@@HOST_E1B478CE909D@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/nixl/worker.py"
+        },
+        {
+          "source": "@@HOST_BB190EF37F06@@",
+          "target": "/pd-support"
+        },
+        {
+          "source": "@@HOST_5E95C10E849B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/device_allocator/cumem.py"
+        },
+        {
+          "source": "@@HOST_8728DEA1AA8E@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py"
+        },
+        {
+          "source": "@@HOST_2A8AE2A1FF00@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/sllm_store/v7_sleep_worker.py"
+        },
+        {
+          "source": "@@HOST_AFEB5772507B@@",
+          "target": "/opt/sllm-v4/lib/python3.12/site-packages/vllm/v1/core/sched/scheduler.py"
+        },
+        {
+          "source": "@@HOST_A071E3851AEA@@",
+          "target": "/v6-timing/pd_cold_timing.py"
+        },
+        {
+          "source": "@@HOST_0CBE2C3D0FD6@@",
+          "target": "/v6-timing/pd_cold_worker.py"
+        },
+        {
+          "source": "@@HOST_20C64E82297C@@",
+          "target": "/mnt/raid/models/Kimi-K2.6"
+        },
+        {
+          "source": "/etc/passwd",
+          "target": "/etc/passwd"
+        },
+        {
+          "source": "/etc/group",
+          "target": "/etc/group"
+        },
+        {
+          "source": "@@HOST_7FB546B34AA7@@",
+          "target": "/pd-deps"
+        },
+        {
+          "source": "@@HOST_F630BEF4D806@@",
+          "target": "/pd-lmc055"
+        },
+        {
+          "source": "@@HOST_0DEF7227088D@@",
+          "target": "/pd-lmcdeps"
+        },
+        {
+          "source": "@@HOST_B7B0BA3E27CB@@",
+          "target": "/joint-cumem.so"
+        },
+        {
+          "source": "@@HOST_D378EF5EFF2F@@",
+          "target": "/v6-timing/v7_graph_trace.py"
+        }
+      ],
+      "mounts_rw": [
+        {
+          "source": "@@HOST_83A980CBB4E5@@",
+          "target": "/pd-jit"
+        }
+      ],
+      "python": "/opt/sllm-v4/bin/python",
+      "role": "P",
+      "runtime_dirs": [
+        "output",
+        "control",
+        "lmcache-fd"
+      ]
+    }
+  }
+}

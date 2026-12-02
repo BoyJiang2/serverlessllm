@@ -1,0 +1,23 @@
+--- a/entrypoints/openai/api_server.py
++++ b/entrypoints/openai/api_server.py
+@@ -693,9 +693,17 @@
+         args,
+         client_config=client_config,
+     ) as engine_client:
+-        shutdown_task = await build_and_serve(
+-            engine_client, listen_address, sock, args, **uvicorn_kwargs
+-        )
++        if os.environ.get("PD_1C_CONTROL_SOCKET"):
++            from pd_1c_control_socket import control_socket
++
++            async with control_socket(engine_client):
++                shutdown_task = await build_and_serve(
++                    engine_client, listen_address, sock, args, **uvicorn_kwargs
++                )
++        else:
++            shutdown_task = await build_and_serve(
++                engine_client, listen_address, sock, args, **uvicorn_kwargs
++            )
+     # NB: Await server shutdown only after the backend context is exited
+     try:
+         await shutdown_task

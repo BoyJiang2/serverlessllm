@@ -1,0 +1,118 @@
+--- a/kimi-nixl-P.py
++++ b/kimi-nixl-P.py
+@@ -3,6 +3,7 @@
+ """Worker-side logic for the NIXL connector."""
+ 
+ import logging
++import fcntl
+ import os
+ import queue
+ import threading
+@@ -179,7 +180,18 @@
+                 else nixl_agent_config(num_threads=num_threads, capture_telemetry=True)
+             )
+ 
+-        self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
++        if os.environ.get("PD_KIMI_V7_FOUR_RAILS") == "1":
++            rank = get_tensor_model_parallel_rank()
++            if get_tensor_model_parallel_world_size() != 8 or not 0 <= rank < 8:
++                raise ValueError("Kimi TP8 rail overlay requires eight TP ranks")
++            os.environ["UCX_NET_DEVICES"] = f"mlx5_{rank // 2 + 1}:1"
++            logger.info("Kimi NIXL static rail TP%d %s", rank, os.environ["UCX_NET_DEVICES"])
++            # 串行创建本机 NIC 上下文，数据传输仍并发。
++            with open("/pd-run/control/kimi-nixl-registration.lock", "a") as lock:
++                fcntl.flock(lock, fcntl.LOCK_EX)
++                self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
++        else:
++            self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
+         # Transport descriptors are local to this worker generation.
+         self._request_epoch = 0
+         self._remote_agents: dict[tuple[EngineId, int], dict[int, str]] = defaultdict(dict)
+--- a/kimi-nixl-D.py
++++ b/kimi-nixl-D.py
+@@ -3,6 +3,7 @@
+ """Worker-side logic for the NIXL connector."""
+ 
+ import logging
++import fcntl
+ import os
+ import queue
+ import threading
+@@ -179,7 +180,18 @@
+                 else nixl_agent_config(num_threads=num_threads, capture_telemetry=True)
+             )
+ 
+-        self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
++        if os.environ.get("PD_KIMI_V7_FOUR_RAILS") == "1":
++            rank = get_tensor_model_parallel_rank()
++            if get_tensor_model_parallel_world_size() != 8 or not 0 <= rank < 8:
++                raise ValueError("Kimi TP8 rail overlay requires eight TP ranks")
++            os.environ["UCX_NET_DEVICES"] = f"mlx5_{rank // 2 + 1}:1"
++            logger.info("Kimi NIXL static rail TP%d %s", rank, os.environ["UCX_NET_DEVICES"])
++            # 串行创建本机 NIC 上下文，数据传输仍并发。
++            with open("/pd-run/control/kimi-nixl-registration.lock", "a") as lock:
++                fcntl.flock(lock, fcntl.LOCK_EX)
++                self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
++        else:
++            self.nixl_wrapper = NixlWrapper(str(uuid.uuid4()), config)
+         # Transport descriptors are local to this worker generation.
+         self._request_epoch = 0
+         self._remote_agents: dict[tuple[EngineId, int], dict[int, str]] = defaultdict(dict)
+--- a/v6_worker_command.py
++++ b/v6_worker_command.py
+@@ -38,7 +38,8 @@
+                  '--ulimit', f'nofile={nofile}', '--cap-add', 'IPC_LOCK',
+                  '--gpus', f'"device={",".join(uuids)}"', '-e', 'VLLM_API_KEY']
+         rdma_nodes = ['rdma_cm', 'uverbs1']
+-        if model == 'D' or (model == 'G' and env.get('PD_GLM53_UCX_FOUR_RAILS') == '1'):
++        if (model == 'D' or (model == 'G' and env.get('PD_GLM53_UCX_FOUR_RAILS') == '1')
++                or (model == 'K' and env.get('PD_KIMI_V7_FOUR_RAILS') == '1')):
+             rdma_nodes += ['uverbs2', 'uverbs3', 'uverbs4']
+         argv += [arg for node in rdma_nodes for arg in ('--device', f'/dev/infiniband/{node}')]
+         argv += ['-v', f'{worker_path.resolve().parent}:/output', '-v', f'{local}/{model}/control:/pd-run/control']
+@@ -57,6 +58,17 @@
+             raise ValueError('CPU import accepts no GPU list')
+         argv += ['--rm','--runtime','runc','--network','none','--cpus','2','--memory','6g',
+                  '--tmpfs','/output:rw,exec,mode=1777,size=1g']
++    for mount in spec.get('mounts_rw', []):
++        source = mount['source']
++        prefix = f"{LOCAL[role].as_posix()}/persistent-jit-cache/{model}/"
++        key = source.removeprefix(prefix)
++        if not source.startswith(prefix) or not re.fullmatch(r'[0-9a-f]{20}', key) or mount['target'] != '/pd-jit':
++            raise ValueError('invalid persistent JIT mount for this role/model')
++        if runtime:
++            # --mount 要求目录已存在，不让 Docker 静默创建 root 属主目录。
++            argv += ['--mount', f'type=bind,source={source},target=/pd-jit']
++        else:
++            argv += ['--tmpfs', '/pd-jit:rw,exec,mode=1777,size=512m']
+     for name,value in env.items():
+         argv.extend(['-e', f'{name}={value}'])
+     argv += ['-v', f'{BASE}/v6_worker_entry.py:/pd-worker-entry.py:ro',
+--- a/v6_worker_entry.py
++++ b/v6_worker_entry.py
+@@ -74,8 +74,24 @@
+     for key in ('tensor_parallel_size', 'pipeline_parallel_size', 'max_model_len', 'max_num_seqs',
+                 'max_num_batched_tokens', 'gpu_memory_utilization', 'kv_cache_memory_bytes',
+                 'enable_sleep_mode', 'enable_prefix_caching', 'disable_hybrid_kv_cache_manager', 'enforce_eager'):
+-        if getattr(parsed, key) != spec['engine'][key]:
++        expected = spec['engine'].get(key)
++        if getattr(parsed, key) != expected:
+             raise ValueError(f'native parser changed {key}')
++    for key in ('data_parallel_size', 'enable_expert_parallel', 'reasoning_parser',
++                'tool_call_parser', 'enable_auto_tool_choice'):
++        if key in spec['engine'] and getattr(parsed, key) != spec['engine'][key]:
++            raise ValueError(f'native parser changed {key}')
++    if 'compilation_config' in spec['engine']:
++        expected_limit = spec['engine']['compilation_config'].get('max_cudagraph_capture_size')
++        actual = parsed.compilation_config
++        limit = actual.get('max_cudagraph_capture_size') if isinstance(actual, dict) else actual.max_cudagraph_capture_size
++        if limit != expected_limit:
++            raise ValueError('native parser changed the CUDA Graph capture limit')
++    if 'speculative_config' in spec['engine']:
++        actual = parsed.speculative_config
++        for key, expected in spec['engine']['speculative_config'].items():
++            if (actual.get(key) if isinstance(actual, dict) else getattr(actual, key)) != expected:
++                raise ValueError(f'native parser changed speculative_config.{key}')
+     transfer = parsed.kv_transfer_config
+     root = KVConnectorFactory.get_connector_class(transfer)
+     children = [KVConnectorFactory.get_connector_class(KVTransferConfig(**(
