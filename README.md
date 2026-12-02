@@ -2,13 +2,13 @@
 
 从单模型实验、三模型联合基线或复现 Skill 进入。
 
-## 单模型
+## 三模型适配
 
-GLM 的单机实验覆盖 GLM-5.1 FP8，报告和源码见模型目录。GLM-5.3 的双机配置记录在联合基线。 [GLM 实验](glm/README.md)
+正式双机实验使用 Kimi-K2.6、GLM-5.3 和 DeepSeek-V4-Pro。模型目录采用统一格式，提供固定权重 revision、镜像 ID、角色补丁索引和 Store 转换入口。 [三模型适配索引](models/README.md) · [Kimi-K2.6](models/kimi-k2.6/README.md) · [GLM-5.3](models/glm-5.3/README.md) · [DeepSeek-V4-Pro](models/deepseek-v4-pro/README.md)
 
-Kimi-K2.6 的模型目录收录单机适配、四条件补测和各阶段证据。 [Kimi-K2.6 实验](kimi/README.md)
+## 历史单模型档案
 
-DeepSeek-V4-Pro 的模型目录提供固定的单机源码、依赖、Store 验收记录和双机计划入口。 [DeepSeek-V4-Pro 实验](deepseek-v4-pro/README.md)
+GLM-5.1 FP8、Kimi-K2.6 和 DeepSeek-V4-Pro 的单机报告、原始证据与历史路径各自保留。 [GLM-5.1 FP8](glm/README.md) · [Kimi-K2.6 单机](kimi/README.md) · [DeepSeek-V4-Pro 单机](deepseek-v4-pro/README.md)
 
 ## 三模型联合复现
 

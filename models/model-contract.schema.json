@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "container_checkpoint": {
+      "pattern": "^/",
+      "type": "string"
+    },
+    "image_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "model_key": {
+      "enum": [
+        "K",
+        "G",
+        "D"
+      ]
+    },
+    "model_name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "overlay_manifest": {
+      "pattern": "^models/[^/]+/pd-overlays/manifest[.]json$",
+      "type": "string"
+    },
+    "revision": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "safetensors_bytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "store_bytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "store_convert_entry": {
+      "pattern": "^models/[^/]+/store-convert/[^/]+[.]py$",
+      "type": "string"
+    },
+    "vllm_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_key",
+    "model_name",
+    "revision",
+    "safetensors_bytes",
+    "store_bytes",
+    "vllm_version",
+    "image_id",
+    "container_checkpoint",
+    "store_convert_entry",
+    "overlay_manifest"
+  ],
+  "title": "SLLM PD model contract",
+  "type": "object"
+}

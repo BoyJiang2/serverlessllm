@@ -10,7 +10,7 @@ B2 通过控制 socket 在原 Worker 上执行 Sleep L2 切换。V4 与 GLM-5.3 
 
 LMCache Host KV 常驻在 P 端，通过 multiprocess HTTP 服务管理共享池，并使用 VMM FD receiver。归档的服务入口源码 SHA 与发布计划一致。 [启动与池观测](B2/phase1b_lmcache.py) · [实际服务入口](lmcache/formal-nostore-813-reference/overlay/b2_shared_lmcache_server.py)
 
-[source-index.json](source-index.json) 记录已核对的 B1/B2 源码封包、原始和发布 SHA-256。宿主机部署地址和目录用变量绑定。渲染时会核对源文件，并将 LMCache 启动器内的历史辅助源码 SHA 绑定到本次渲染后的文件。此动作保留原始归档 SHA。
+[source-index.json](source-index.json) 记录已核对的 B1/B2 源码封包、原始和发布 SHA-256。 [绑定来源清单](../reproduce/binding-sources.json) 逐项记录 12 份角色计划使用的部署参数、仓库源码和外部运行件，并链接私有包恢复回执。宿主机部署地址和目录用变量绑定。渲染时会核对源文件，并将 LMCache 启动器内的历史辅助源码 SHA 绑定到本次渲染后的文件。此动作保留原始归档 SHA。
 
 ## 重建与复验步骤
 

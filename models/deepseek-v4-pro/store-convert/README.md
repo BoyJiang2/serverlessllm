@@ -1,0 +1,7 @@
+# DeepSeek-V4-Pro Store conversion
+
+This entry runs the [original grouped conversion](../../../deepseek-v4-pro/native/benchmarks/v4_store_conversion.py) with vLLM 0.20.1 and the native SLLM Store plugin. The exporter saves 61 expert-layer groups and one remaining-weight group per rank, for 496 group paths at TP8.
+
+After the artifact-location gate, run `python -B convert.py --model "$CHECKPOINT" --store "$NEW_STORE" --identity "$IDENTITY"` in the fixed conversion environment. Set `STORAGE_PATH` to the confirmed Store root. Use the native conversion identity contract and the pinned checkpoint. To execute inside the admitted container, set `VLLM_PLUGINS=sllm_v4_store`, enable offline model access and append `--execute --guard "$ARMED_GUARD" --output "$NEW_RECEIPTS"`. The writer publishes `COMPLETE.json` after eight worker receipts and engine shutdown. Verify payload hashes with `validate_grouped_complete(..., verify_payload=True)`. [Grouped manifest validator](../../../deepseek-v4-pro/native/sllm_store/sllm_store/v4_grouped_state.py) · [Identity contract](../../../deepseek-v4-pro/native/sllm_store/sllm_store/v4_state.py)
+
+The archived B1 tree has **1,508 files and 877,743,671,307 bytes**. Its `COMPLETE.json` SHA-256 is `3333fe091f345128e72ce2763484ea33f95cbca0f820552027ce2c5af35c8e21`. Check the archived tree with `python -B models/verify-store.py D P "$STORE"` from the repository root, or select `D`. A fresh export remains a candidate until checked against the actual PD loader and validated with a new Store restore and gold response.

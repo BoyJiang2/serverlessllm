@@ -37,11 +37,12 @@ def verify(manifest):
     for name, receipt in index.get("public_projection", {}).get("receipts", {}).items():
         published = receipt["published"]
         match_file(BASELINE / name, published["sha256"], published["bytes"])
-    identities = set()
+    identities, plans = set(), {}
     for entry in manifest["plans"]:
         path = ROOT / entry["path"]
         match_file(path, entry["published_sha256"])
         plan = read(path)
+        plans[entry["path"]] = plan
         keys = ("baseline", "sequence", "role", "run_id")
         if any(plan[key] != entry[key] for key in keys):
             raise ValueError(f"wrong plan identity: {path}")
@@ -53,6 +54,7 @@ def verify(manifest):
         identities.add(tuple(plan[key] for key in keys[:3]))
     if len(identities) != 12 or len(manifest["plans"]) != 12:
         raise ValueError("expected six rounds with exactly two role plans each")
+    verify_model_inputs(manifest, plans)
     for artifact in manifest["source_candidates"]:
         if artifact["status"] == "published":
             match_file(ROOT / artifact["path"], artifact.get("published_sha256", artifact["source_sha256"]))
@@ -84,6 +86,100 @@ def verify(manifest):
             raise ValueError(f"accepted tier has inconsistent evidence: {path}")
     print("Verified 12 role plans, 42 baseline segments, and 14 accepted ablation segments.")
 
+
+def verify_model_inputs(manifest, plans):
+    inventory = read(ROOT / "binding-sources.json")
+    slots = inventory["slots"]
+    if inventory["schema"] != 1 or set(slots) != set(manifest["bindings"]):
+        raise ValueError("binding inventory differs from the reproduction manifest")
+    receipt_path = REPOSITORY / inventory["private_bundle_receipt"]
+    match_file(receipt_path, inventory["private_bundle_receipt_sha256"])
+    receipt = read(receipt_path)
+    plan_slots = {path: report_bindings(plan) for path, plan in plans.items()}
+    if set().union(*plan_slots.values()) - slots.keys():
+        raise ValueError("role plans use unclassified bindings")
+    categories = Counter()
+    for name, row in slots.items():
+        uses = [path for path, names in plan_slots.items() if name in names]
+        if row["plans"] != uses:
+            raise ValueError(f"binding usage differs: {name}")
+        provider = row["provider"]
+        if provider not in {"bundled_source", "site", "runtime", "private_runtime_bundle", "missing"}:
+            raise ValueError(f"unknown binding provider: {name}")
+        categories[provider] += 1
+        if provider in {"bundled_source", "runtime"}:
+            match_file(REPOSITORY / row["path"], row["sha256"])
+            if provider == "bundled_source" and row["sha256"] != manifest["bindings"][name]["sha256"]:
+                raise ValueError(f"binding source differs from published digest: {name}")
+        elif provider == "private_runtime_bundle":
+            if set(row["roles"]) != {plans[path]["role"] for path in uses}:
+                raise ValueError(f"private binding role coverage differs: {name}")
+        elif provider == "missing" and uses:
+            raise ValueError(f"no source is recorded for referenced binding: {name}")
+    if categories["bundled_source"] != sum(isinstance(x, dict) for x in manifest["bindings"].values()):
+        raise ValueError("directly bundled binding coverage differs")
+
+    models = REPOSITORY / "models"
+    schema = read(models / "model-contract.schema.json")
+    keys = {"K": "kimi-k2.6", "G": "glm-5.3", "D": "deepseek-v4-pro"}
+    observed = set()
+    store_bytes = {role: {item["model"]: item["bytes"] for item in record["store_artifacts"]}
+                   for role, record in receipt["records"].items()}
+    for code, slug in keys.items():
+        directory = models / slug
+        observed.add(code)
+        contract = read(directory / "model-contract.json")
+        if set(contract) != set(schema["required"]) or contract["model_key"] != code:
+            raise ValueError(f"invalid model contract fields: {slug}")
+        for field, properties in schema["properties"].items():
+            value = contract[field]
+            if (properties.get("type") == "string" and
+                    (not isinstance(value, str) or len(value) < properties.get("minLength", 0)
+                     or ("pattern" in properties and not re.search(properties["pattern"], value)))):
+                raise ValueError(f"invalid string in {slug} contract: {field}")
+            if properties.get("type") == "integer" and (type(value) is not int or value < properties["minimum"]):
+                raise ValueError(f"invalid numeric field in {slug} contract: {field}")
+        for k, expected in manifest["models"][code].items():
+            if contract[k] != expected:
+                raise ValueError(f"{slug} {k} differs from the frozen model")
+        for plan in plans.values():
+            worker = plan["workers"][code]
+            if (contract["revision"] != worker["checkpoint_revision"]
+                    or contract["image_id"] != worker["image_id"]
+                    or contract["safetensors_bytes"] != worker["checkpoint_identity"]["shard_bytes"]
+                    or contract["store_bytes"] != store_bytes[plan["role"]][code]):
+                raise ValueError(f"{slug} contract does not match {plan['run_id']} {plan['role']}")
+        entry = REPOSITORY / contract["store_convert_entry"]
+        overlay_path = REPOSITORY / contract["overlay_manifest"]
+        if entry.parent != directory / "store-convert" or overlay_path != directory / "pd-overlays/manifest.json":
+            raise ValueError(f"wrong path for {slug} conversion entry or overlay manifest")
+        for name in ("README.md", "store-convert/README.md"):
+            if not (directory / name).is_file():
+                raise ValueError(f"missing model documentation: {slug}/{name}")
+        compile(entry.read_bytes(), str(entry), "exec")
+        overlay = read(overlay_path)
+        if overlay["schema"] != 1 or overlay["model_key"] != code:
+            raise ValueError(f"wrong model overlay identity: {slug}")
+        expected_overlay = {}
+        for path, plan in plans.items():
+            mounts = [plan.get(group, {}).get(code, {}).get("mounts_ro", [])
+                      for group in ("workers", "store_workers")]
+            for name in sorted(SLOT.findall(json.dumps(mounts))):
+                if slots[name]["provider"] != "site":
+                    locations = expected_overlay.setdefault(name, [])
+                    if path not in locations:
+                        locations.append(path)
+        if overlay["bindings"] != expected_overlay:
+            raise ValueError(f"per-model mount coverage differs: {slug}")
+        for name, expected in overlay["sources"].items():
+            match_file(REPOSITORY / name, expected)
+        match_file(REPOSITORY / overlay["shared_source_index"], overlay["shared_source_index_sha256"])
+        if (overlay["private_bundle_receipt"] != inventory["private_bundle_receipt"]
+                or overlay["private_bundle_receipt_sha256"] != inventory["private_bundle_receipt_sha256"]):
+            raise ValueError(f"overlay refers to a different private bundle: {slug}")
+    if observed != set(schema["properties"]["model_key"]["enum"]):
+        raise ValueError("model keys differ from the shared schema")
+    print(f"Verified {sum(categories.values())} binding slots and {len(observed)} model contracts.")
 
 def report_bindings(plan):
     return set(SLOT.findall(json.dumps(plan)))

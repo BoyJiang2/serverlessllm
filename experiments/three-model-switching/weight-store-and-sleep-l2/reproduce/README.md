@@ -8,16 +8,27 @@ From the repository root, use Python 3.10 or later.
 
 ```bash
 python -B experiments/three-model-switching/weight-store-and-sleep-l2/reproduce/check_bundle.py verify
+python -B experiments/three-model-switching/weight-store-and-sleep-l2/runtime/rebuild.py verify-sources
+```
+
+## Confirm artifact locations and sources before planning
+
+Ask the user and wait for explicit confirmation before filling bindings, generating plans or performing deployment disk operations. Confirm:
+
+1. Existing SafeTensors paths on P/D (~2.1 TiB each), or the approved NVMe destinations and source (HF, ModelScope or internal mirror).
+2. For B1, existing Store paths on P/D or approval to convert on-site from SafeTensors. Record the approved NVMe destinations and verify at least 2.2 TiB of free space on each host before conversion.
+3. Local archive paths or private registry references for the fixed images `7d6a368950d1` and `d076d77d8dad`, plus the authorized P/D private runtime bundle paths.
+4. P/D hostnames, management IPs, four RoCE NICs and GID index on each host, JIT and run-log directories, disk limits and partitions to avoid.
+
+Until the user confirms, only run the two offline verification commands above. Leave paths unresolved. Do not download weights, render plans, launch Store conversion or write to deployment directories. [Model contracts and conversion entries](../../../../models/README.md)
+
+## Materialize the confirmed site plan
+
+```bash
 python -B experiments/three-model-switching/weight-store-and-sleep-l2/reproduce/check_bundle.py bindings --baseline B2 --sequence S1 --role P > /tmp/b2-s1-p-bindings.json
 ```
 
-The archived chart can be regenerated from the published CSVs and verified report with Matplotlib 3.10.8. Choose a new output directory. Rendering does not require raw machine logs or GPUs.
-
-```bash
-python -B experiments/three-model-switching/weight-store-and-sleep-l2/recompute/render_v7_report.py --plot-from experiments/three-model-switching/weight-store-and-sleep-l2 --out /tmp/sllm-v7-chart
-```
-
-The check verifies the published artifact hashes, 12 role plans, 42 baseline segments and 14 accepted ablation segments. For every slot in the binding template, set the local value. Use paths and addresses from your own deployment. Some slots have a bundled source file and its SHA-256 in the manifest. Treat both bindings and rendered plans as local files.
+The check verifies the published artifact hashes, 12 role plans, 42 baseline segments and 14 accepted ablation segments. For every slot in the binding template, set the local value. Use paths and addresses from your own deployment. The binding inventory lists each slot's provider and its use across all 12 plans. [Binding sources](binding-sources.json) Treat both bindings and rendered plans as local files.
 
 ```bash
 python -B experiments/three-model-switching/weight-store-and-sleep-l2/reproduce/check_bundle.py materialize --baseline B2 --sequence S1 --role P --bindings /tmp/b2-s1-p-bindings.json --out /tmp/b2-s1-p.json
@@ -25,11 +36,17 @@ python -B experiments/three-model-switching/weight-store-and-sleep-l2/reproduce/
 
 Repeat for D and the intended sequence. This operation renders JSON and makes no Docker, network or GPU calls. Archived source digests and corresponding published plan digests are recorded separately. Each plan retains its observed worker options, environment, mounts, controller step actions and pool sizes. Inspect the exact run and role before comparing configuration. The container-side checkpoint paths and module mount targets are part of the fixed images' interfaces.
 
+## Regenerate the published chart
+
+The archived chart can be regenerated from the published CSVs and verified report with Matplotlib 3.10.8. Choose a new output directory. Rendering does not require raw machine logs or GPUs.
+
+```bash
+python -B experiments/three-model-switching/weight-store-and-sleep-l2/recompute/render_v7_report.py --plot-from experiments/three-model-switching/weight-store-and-sleep-l2 --out /tmp/sllm-v7-chart
+```
+
 ## Environment and inputs
 
-Kimi-K2.6 uses vLLM `0.20.1` and checkpoint revision `7eb5002f6aadc958aed6a9177b7ed26bb94011bb`. DeepSeek-V4-Pro uses the same vLLM version with checkpoint revision `b5968e9190ef611bbf34a7229255be88a0e937c1`. Both use the Docker image config ID beginning with `7d6a368950d1`.
-
-GLM-5.3 uses vLLM `0.30.0`, checkpoint revision `aca966e4e02791568aa6a4ced368624b3d897f42` and the Docker image config ID beginning with `d076d77d8dad`.
+The three model contracts record the exact checkpoint revision, shard bytes, Store bytes, vLLM version and image config ID. [Model contracts](../../../../models/README.md)
 
 Use the full config IDs in [manifest.json](manifest.json). The original images are custom builds with restricted distribution. Obtain the image archive or a registry reference and manifest digest from an authorized distributor, then verify the local image ID with `docker image inspect --format '{{.Id}}' IMAGE`. The config ID is distinct from the registry manifest digest. The dataset layout, model/tokenizer revision, metadata digests, shard counts and shard size digest are in each plan. Use the corresponding immutable model revision. Verify the Store packs against the matching checkpoint revision and engine overlays before attempting B1. Original dependency mounts include NIXL 0.10.1 and the LMCache 0.5.5 HMA site. A complete verified transitive lock and public retrieval recipe for both custom image bases are still pending.
 

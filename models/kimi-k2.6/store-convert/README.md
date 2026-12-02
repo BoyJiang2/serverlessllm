@@ -1,0 +1,7 @@
+# Kimi-K2.6 Store conversion
+
+Use the fixed vLLM 0.20.1 environment with the approved Kimi WNA16 overlays, the original Store extension and the published `vllm_kimi20_loader.py`. Mount the checkout and add this directory to `PYTHONPATH` so vLLM's eight workers can import `export_rank.KimiStoreExport`. The exporter loads SafeTensors normally and serializes the postprocessed Marlin state using the same alias filter as the historical loader.
+
+After the artifact-location gate, run `python -B convert.py --model "$CHECKPOINT" --store "$NEW_STORE"` to render the engine options. For a real conversion, start it in the admitted fixed-image container with `HF_HUB_OFFLINE=1` and append `--execute --guard "$ARMED_GUARD"`. Use an unused output path separate from the checkpoint. The candidate must have eight rank directories, eight data parts and 77,125,095,424 payload bytes per rank, plus the frozen index digest in each rank. The candidate `COMPLETE.json` records export completion.
+
+The archived B1 tree has **104 files and 617,029,596,501 bytes**, and uses the pinned config and per-rank index digests without a root `COMPLETE.json`. Run `python -B models/verify-store.py K P "$STORE"` from the repository root, or use `D` when checking the D-side artifact. A new export is a candidate until its full layout, actual Store restore and gold response are verified. The export does not recreate historical auxiliary files or the site's copy receipt.

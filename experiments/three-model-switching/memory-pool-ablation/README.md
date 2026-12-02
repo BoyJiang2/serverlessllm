@@ -15,3 +15,19 @@ Tier 03 attempt `PD-V6-B1-V7C-EXT-03-20261201T193028Z` completed all seven segme
 ```bash
 python -B experiments/three-model-switching/weight-store-and-sleep-l2/reproduce/check_bundle.py verify
 ```
+
+
+## Recompute and prepare a rerun
+
+Recompute the released Tier 01/02 switch medians from the checked-in, hash-verified receipts. Tier 03–05 stay unqualified, with null timing summaries.
+
+```bash
+base=experiments/three-model-switching/memory-pool-ablation
+python -B "$base/recompute_extreme.py" "$base" /tmp/sllm-extreme-published --published
+```
+
+Full recomputation takes the raw attempts, stage receipts and all five accepted round pointers. The public projection above runs locally. Full recomputation uses `SLLM_EXT_D_SSH` for D-side raw evidence. [Ablation protocol](EXTREME-TIERS-SPEC.md)
+
+For an authorized live rerun, reuse the B1/B2 sealed NVMe parent runtime snapshots matching the SHA-256 pins in `prepare_extreme.py`. Provide the exact parent LMCache bind as `--original-lmcache`. Stage the requested tier, run `preflight.py` on each role with the corresponding weight receipt, then use `check_images_cpu.py` before dispatch. The reference controller requires a site-local `device-template.json` with each role's management IP and eight GPU UUIDs. Supply `SLLM_EXT_P_HOST`, `SLLM_EXT_P_SSH`, `SLLM_EXT_P_RESOURCE`, `SLLM_EXT_D_RESOURCE`, `SLLM_EXT_REMOTE_ROOT`, `SLLM_EXT_BOOKING_CLIENT` and `SLLM_EXT_BOOKING_ACCOUNT` from the confirmed site. The bootstrap uses the open repository's v7 controller sources alongside the site-local snapshots and receipts. The public runtime stage alone does not recreate the historical parent manifests.
+
+`launch_extreme.py --observe` obtains one live booking readback. The dispatch entry keeps the booking, prior-tier, resource and release gates. Use the user-confirmation gate in the [baseline guide](../weight-store-and-sleep-l2/reproduce/README.md) before preparing site files. Use `next_tier.py` only when a reduction is supported by its archived memory incident. The Linux CPU contract test takes an already staged tier runtime. No Tier 03–05 GPU acceptance is claimed.
