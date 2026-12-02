@@ -31,6 +31,14 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def digest_file(path):
+    sha = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            sha.update(block)
+    return sha.hexdigest()
+
+
 def relative_path(name):
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or "\\" in name:
@@ -84,9 +92,8 @@ def stage(files, bindings, out):
 def verify_image(path, image_id, expected_sha):
     if not SHA.fullmatch(expected_sha):
         raise ValueError(f"missing approved archive SHA-256 for {image_id}")
-    with path.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != expected_sha:
-            raise ValueError(f"image archive hash differs for {image_id}")
+    if digest_file(path) != expected_sha:
+        raise ValueError(f"image archive hash differs for {image_id}")
     with tarfile.open(path, "r:*") as archive:
         manifest = archive.extractfile("manifest.json")
         if manifest is None:
@@ -146,7 +153,41 @@ def verify_inputs(plan_path, artifacts, load_images):
     print(f"Verified {plan['role']} image archives and available input mounts. GPU runtime has not been exercised.")
 
 
-def cpu_import(plan_path, rendered_root, model, store, execute):
+def restore_software(bundle, expected, out, binding_template=None):
+    kinds = ("runtime-dependencies", "software-overlays")
+    for kind in kinds:
+        archive = bundle / f"{kind}.tar.zst"
+        if digest_file(archive) != expected[kind]:
+            raise ValueError(f"dependency archive digest differs: {kind}")
+    out.mkdir(parents=True, exist_ok=False)
+    bindings = {} if binding_template is None else read(binding_template)
+    restored = {}
+    roles = set()
+    for kind in kinds:
+        root = (out / kind).resolve()
+        root.mkdir()
+        subprocess.run(["tar", "--zstd", "--no-same-owner", "--keep-old-files", "-xf",
+                        str((bundle / f"{kind}.tar.zst").resolve()), "-C", str(root)], check=True)
+        index = read(root / "DEPENDENCIES.json")
+        roles.add(index["role"])
+        for entry in index["dependencies"]:
+            source = (root / relative_path(entry["archive_member"])).resolve(strict=True)
+            if not source.is_relative_to(root):
+                raise ValueError("software archive points outside its restored root")
+            for original in entry["planned_sources"]:
+                previous = restored.setdefault(original, str(source))
+                if previous != str(source):
+                    raise ValueError("conflicting software mounts for an archived source")
+                key = "HOST_" + digest(original.encode())[:12].upper()
+                if binding_template is None or key in bindings:
+                    bindings[key] = str(source)
+    if len(roles) != 1 or not roles <= {"P", "D"}:
+        raise ValueError("dependency archives disagree about the P/D role")
+    (out / "software-bindings.json").write_text(json.dumps(bindings, indent=2) + "\n", encoding="utf-8")
+    print(f"Restored {len(restored)} software sources for {roles.pop()}.")
+
+
+def cpu_import(plan_path, rendered_root, model, store, execute, host_libcuda=None):
     plan = read(plan_path)
     if TOKEN.search(json.dumps(plan)):
         raise ValueError("materialize the role plan before rendering the CPU import")
@@ -161,6 +202,15 @@ def cpu_import(plan_path, rendered_root, model, store, execute):
                 or argv[argv.index("--runtime") + 1] != "runc"
                 or "NVIDIA_VISIBLE_DEVICES=void" not in argv or "CUDA_VISIBLE_DEVICES=" not in argv):
             raise ValueError("CPU import command would not use the expected device-hidden isolation")
+        if host_libcuda is not None:
+            driver = host_libcuda.resolve(strict=True)
+            if (not driver.is_file() or not driver.name.startswith("libcuda.so.")
+                    or any(ch in str(driver) for ch in ",\n")):
+                raise ValueError("expected the host libcuda.so.1 or its versioned target")
+            with driver.open("rb") as stream:
+                if stream.read(4) != b"\x7fELF":
+                    raise ValueError("host libcuda must be an ELF shared library")
+            argv[2:2] = ["--mount", f"type=bind,src={driver},dst=/usr/lib/x86_64-linux-gnu/libcuda.so.1,readonly"]
         if execute:
             subprocess.run(argv, check=True)
         else:
@@ -179,12 +229,18 @@ def main():
     verify.add_argument("--plan", type=Path, required=True)
     verify.add_argument("--artifacts", type=Path, required=True)
     verify.add_argument("--load-images", action="store_true")
+    deps = commands.add_parser("restore-software")
+    deps.add_argument("--bundle", type=Path, required=True)
+    deps.add_argument("--sha256", type=Path, required=True, help="map archive stems to independently verified SHA-256")
+    deps.add_argument("--out", type=Path, required=True)
+    deps.add_argument("--binding-template", type=Path)
     check = commands.add_parser("cpu-import")
     check.add_argument("--plan", type=Path, required=True)
     check.add_argument("--runtime-root", type=Path, required=True)
     check.add_argument("--model", choices=("K", "G", "D"), required=True)
     check.add_argument("--store", action="store_true")
     check.add_argument("--execute", action="store_true")
+    check.add_argument("--host-libcuda", type=Path, help="read-only host CUDA userspace library, with no devices")
     args = cli.parse_args()
     if args.task == "verify-sources":
         print(f"Verified {len(sources())} runtime source files.")
@@ -195,8 +251,10 @@ def main():
         stage(sources(), read(args.layout), args.out)
     elif args.task == "check-inputs":
         verify_inputs(args.plan, read(args.artifacts), args.load_images)
+    elif args.task == "restore-software":
+        restore_software(args.bundle, read(args.sha256), args.out, args.binding_template)
     else:
-        cpu_import(args.plan, args.runtime_root, args.model, args.store, args.execute)
+        cpu_import(args.plan, args.runtime_root, args.model, args.store, args.execute, args.host_libcuda)
 
 
 if __name__ == "__main__":

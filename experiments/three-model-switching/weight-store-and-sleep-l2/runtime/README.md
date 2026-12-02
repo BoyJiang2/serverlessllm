@@ -13,7 +13,7 @@
 
 ## 重建与复验步骤
 
-从仓库根目录使用 Python 3.11 或更新版本。正式环境使用双端 Linux、CUDA/NVIDIA 驱动、Docker/NVIDIA Container Toolkit、8×H20/端、RDMA/NIXL 链路和可满足实验池规模的 RAM。B2 仅在 P 使用 813 GiB Host KV。B1 另外要求 P/D 的 864 GiB 权重 Store。
+从仓库根目录使用 Python 3.10 或更新版本，软件归档恢复依赖 GNU tar 和 zstd。正式环境使用双端 Linux、CUDA/NVIDIA 驱动、Docker/NVIDIA Container Toolkit、8×H20/端、RDMA/NIXL 链路和可满足实验池规模的 RAM。B2 仅在 P 使用 813 GiB Host KV。B1 另外要求 P/D 的 864 GiB 权重 Store。
 
 ```bash
 base=experiments/three-model-switching/weight-store-and-sleep-l2
@@ -41,4 +41,20 @@ python -B "$base/runtime/rebuild.py" cpu-import --plan /tmp/pd-plan-p.json --run
 - **Kimi/V4** 使用 vLLM 0.20.1、Torch 2.11.0+cu130。V4 构建档案含 [205 包锁](../../../../deepseek-v4-pro/native/docs/evidence/v4-runtime-contract-cpu/final/pylock.v4-final.toml) 与自定义 vLLM wheel 的 SHA-256。部署还使用外置 NIXL 0.10.1、LMCache 0.5.5 HMA overlay 和 CuMem 库。
 - **GLM-5.3** 使用 vLLM 0.30.0、Torch 2.13.0+cu130。引擎镜像审计记录 NIXL 1.4.1 和 LMCache 0.5.5；实际方案还挂载修改后的 GLM runtime dist-packages。 [历史引擎审计](B2/receipts/stage0-engine-artifact-audit-20261122.json) · [固定镜像 ID 和权重 revision](../reproduce/manifest.json)
 - 完成独立实机重建需要取得两份固定镜像的授权归档，或提供可复现到等价运行契约的完整基座构建输入。还需补齐外置 Python/native mount 工件和 B1 Store 已转换工件及验证清单。当前公开源码、锁和镜像 ID 能定位这些缺项；仓库没有可供新站点直接下载的固定镜像或完整 GLM 构建锁。
-- 发布验证覆盖源码哈希、真实代码渲染、离线证据和本地 Linux CPU 契约。新节点上的真实镜像导入、两端组件就绪和首个完整 B1/B2 验收仍需实机回执。
+- 首次完整 B1/B2 的模型加载、RDMA、响应金标和双机释放仍需在目标环境验收。
+
+## 2026-12-02 实际导入回执
+
+两份固定 Docker 归档已在 P、D 各自的新 containerd 内容库导入。回执记录归档 SHA-256、完整 Docker config ID、manifest digest 和全部 layer 描述符。验证范围为实际内容导入与读回，容器层未在这个 rootless 内容库解包。
+
+GLM runtime、外置 LMCache/NIXL、B1 Store bridge、CuMem 和模型软件挂载封成两份角色归档，并在新目录校验与解包。B1/B2 三模型各在 P/D 使用恢复的软件挂载和固定镜像进行真实无 GPU Worker 导入，合计 12/12 通过。首次出现的 Mooncake/CuMem 导入错误由只读挂载宿主 `libcuda.so.1` 解决，仍使用 runc、网络关闭和隐藏设备。双端 SLLM Store 原生扩展及 P 端 LMCache HTTP 服务与 VMM FD 入口共 3 项 CPU 导入通过。LMCache 复验使用普通 UID、删除全部 capability 和可写的 Numba 临时缓存，最终无 NVIDIA 字符设备、CUDA 未初始化。六份既有 B1 Store 的完成标记或 rank 布局以及文件元数据均已复核。完整大型权重和专用镜像按授权途径获取。 [脱敏回执](receipts/independent-image-import-20261202.json)
+
+取得私有软件归档后，按所选角色回执写出一个 JSON，把 `runtime-dependencies` 和 `software-overlays` 映射到两份归档 SHA-256。运行：
+
+```bash
+python -B "$base/runtime/rebuild.py" restore-software \
+  --bundle /path/to/authorized-role-bundle --sha256 /tmp/role-software-sha256.json \
+  --binding-template /tmp/pd-plan-p-bindings.json --out /tmp/pd-software
+```
+
+使用生成的 `/tmp/pd-software/software-bindings.json` 补齐其余站点绑定后生成角色计划。执行真实的设备隐藏导入时，可加 `--host-libcuda /path/to/libcuda.so.1 --execute`。只绑定用户态驱动库。
