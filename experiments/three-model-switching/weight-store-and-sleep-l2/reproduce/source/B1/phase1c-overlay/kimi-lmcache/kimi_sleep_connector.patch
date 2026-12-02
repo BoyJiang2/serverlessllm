@@ -1,0 +1,47 @@
+--- a/kimi_sleep_connector.py
++++ b/kimi_sleep_connector.py
+@@ -188,14 +188,28 @@
+         adapter._heartbeat = None
+ 
+ 
++def get_kimi_sleep_connector():
++    from vllm.distributed.kv_transfer import get_kv_transfer_group
++
++    connector = get_kv_transfer_group()
++    if isinstance(connector, KimiSleepLMCacheConnector):
++        return connector
++
++    from vllm.distributed.kv_transfer.kv_connector.v1.multi_connector import MultiConnector
++
++    require(isinstance(connector, MultiConnector), 'Kimi Sleep connector is missing')
++    # 多连接器模式只重绑 Kimi 的 LMCache 子连接器，不触碰 NIXL。
++    children = [child for child in connector._connectors if isinstance(child, KimiSleepLMCacheConnector)]
++    require(len(children) == 1, f'Expected one Kimi Sleep LMCache child, found {len(children)}')
++    return children[0]
++
++
+ class KimiSleepWorkerExtension(V7SleepWorkerExtension):
+     def sllm_sleep_kv_rebind(self, action='observe'):
+         import torch
+-        from vllm.distributed.kv_transfer import get_kv_transfer_group
+-
+-        connector = get_kv_transfer_group()
++
++        connector = get_kimi_sleep_connector()
+         adapter = connector.worker_adapter
+-        require(isinstance(connector, KimiSleepLMCacheConnector), 'Kimi Sleep connector is missing')
+         require(adapter.is_healthy, 'Kimi LMCache worker is unhealthy')
+         groups = group_identity(adapter)
+         bound = adapter.transfer_ctx is not None
+@@ -240,9 +254,8 @@
+     def sllm_sleep_kv_end_session(self, rank, session_id):
+         if self.rank != rank:
+             return None
+-        from vllm.distributed.kv_transfer import get_kv_transfer_group
+-
+-        connector = get_kv_transfer_group()
++
++        connector = get_kimi_sleep_connector()
+         rows = drain(connector)
+         require(any(row['session_id'] == session_id for row in rows), 'Kimi session has no transfer receipt')
+         started = time.monotonic_ns()

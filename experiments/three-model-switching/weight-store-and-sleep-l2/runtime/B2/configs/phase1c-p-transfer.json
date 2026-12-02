@@ -1,0 +1,29 @@
+{
+  "kv_connector": "MultiConnector",
+  "kv_role": "kv_both",
+  "kv_buffer_device": "cuda",
+  "kv_load_failure_policy": "fail",
+  "kv_connector_extra_config": {
+    "connectors": [
+      {
+        "kv_connector": "NixlConnector",
+        "kv_role": "kv_both",
+        "kv_buffer_device": "cuda",
+        "kv_load_failure_policy": "fail"
+      },
+      {
+        "kv_connector": "KimiSleepLMCacheConnector",
+        "kv_connector_module_path": "kimi_sleep_connector",
+        "kv_role": "kv_both",
+        "kv_connector_extra_config": {
+          "lmcache.mp.server_urls": [
+            "tcp://127.0.0.1:18555"
+          ],
+          "lmcache.mp.mp_transfer_mode": "lmcache_driven",
+          "lmcache.mp.use_vmm_api": true,
+          "lmcache.mp.isolated_ipc": false
+        }
+      }
+    ]
+  }
+}

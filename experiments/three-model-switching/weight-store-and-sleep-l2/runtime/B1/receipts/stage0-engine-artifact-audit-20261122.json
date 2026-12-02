@@ -1,0 +1,167 @@
+{
+  "agents_sha256": "3f1825aeedf23a2f9193ef52622062c8c5bb03afeb5bf427c8268e9909dfd554",
+  "captured_utc": "2026-11-22T08:26:10.162090+00:00",
+  "choices": {
+    "dependency_ready_1a": "ec5 on P/D, one NixlConnector with UCX and fail-on-load-error. Explicitly scoped as 0.19.1. No MultiConnector, no LMCache, no Sleep.",
+    "formal_glm_gate": "Provide exact d076 image and required same-version runtime overlays on D, then check actual 78 MLA + 21 indexer PD transfer.",
+    "formal_v4_gate": "Add pinned HMA-capable transfer dependency to 7d6 and prove actual handoff for every V4 logical and physical group. Runtime acceptance is separate.",
+    "historical_continuity_1a": "7d6 on P/D with the same pinned NIXL CUDA 13 distribution and native libraries after CPU import / ABI check. No completion inferred from bare image.",
+    "step1b_gate": "If retaining 0.20.1 or 0.19.1, compose only after validating real-block forwarding and zero-external-load guard. Verify actual 512 token P Host KV write and read, plus P\u2192D transfer."
+  },
+  "format": "pd-1p1d-stage0-engine-artifact-audit-v1",
+  "images": {
+    "historical_glm53": {
+      "d_exact_id_present": false,
+      "d_same_patched_runtime_present": false,
+      "id": "sha256:d076d77d8dade699041dbcb6bb989a058e51b532e6367f13f80b5a4e63ee5c53",
+      "image_and_p_mounted_runtime_multi_sha256_identical": true,
+      "lmcache": "0.5.5",
+      "multi_sha256": "12d8387239f3194f2cb63ccbd64824648047210323572d66671e6a1eed349fc3",
+      "native_manifest": "docker.m.daocloud.io/vllm/vllm-openai@sha256:5f5e535216848d0c52159c8c13a0af04be5f6fe1a84e79914300610796f76d40",
+      "nixl": "1.4.1",
+      "nixl_sha256": "b6a0dc916d052f344be72ecfcb111509c13580102c11a860fa726cf0888949a9",
+      "nonwinner_blocks": "real blocks with zero external load tokens",
+      "p_exact_id_present": true,
+      "torch": "2.13.0+cu130",
+      "vllm": "0.30.0"
+    },
+    "historical_kimi_v4": {
+      "both_nodes_have_exact_id": true,
+      "connector_v1_path_prefix": "vllm/distributed/kv_transfer/kv_connector/v1/",
+      "cuda": "13.0",
+      "default_cmd": [
+        "infinity"
+      ],
+      "default_entrypoint": [
+        "/bin/sleep"
+      ],
+      "default_user": "0:0",
+      "id": "sha256:7d6a368950d1685904baf87e86a2aa7f367c381901cf4a475936d03f2674ad6d",
+      "mooncake_module": false,
+      "mooncake_path": "mooncake/mooncake_connector.py",
+      "mooncake_sha256": "a2a7ae8f3b7c5bc0dff644290db781b6bbd964926e84d49f65e4986e20ae62cd",
+      "mooncake_supports_hma": true,
+      "multi_sha256": "bd7e831f37fed04965d2ba3d0a7bd0cecb662b960833823f4f884f202e4c9fb4",
+      "nixl_module": false,
+      "nixl_path": "nixl/connector.py",
+      "nixl_sha256": "82d15828c3388098487748c0219674ee749ef28c36cac5599adc69c886680b0b",
+      "nixl_supports_hma": true,
+      "nonwinner_blocks": "empty",
+      "python": "/opt/sllm-v4/bin/python3",
+      "python_abi": "cpython-312-x86_64-linux-gnu",
+      "site": "/opt/sllm-v4/lib/python3.12/site-packages",
+      "torch": "2.11.0+cu130",
+      "vllm": "0.20.1"
+    },
+    "kimi_dependency_ready_candidate": {
+      "both_nodes_have_exact_id": true,
+      "both_nodes_uid_2147_readonly_model_bind_cpu_probe_passed": true,
+      "cli": "/usr/local/bin/vllm",
+      "connector_v1_path_prefix": "vllm/distributed/kv_transfer/kv_connector/v1/",
+      "cuda": "12.9",
+      "d_receive_telemetry": [
+        "vllm:nixl_bytes_transferred_sum",
+        "vllm:nixl_bytes_transferred_count",
+        "vllm:nixl_num_failed_transfers_total"
+      ],
+      "default_entrypoint": [
+        "/usr/bin/timeout"
+      ],
+      "default_user": "0:0",
+      "id": "sha256:ec5b4131a127045cefe4c84d349ea5d649e6f028d28df7711bdb1f40faa38c27",
+      "kv_load_failure_default": "fail",
+      "mooncake_supports_hma": false,
+      "mooncake_transfer_engine": "0.3.9",
+      "multi_sha256": "e22780ade336a63515d383d211116d220d1e33f84f0d3545256fbb6f8f7055cc",
+      "nixl": "1.1.0",
+      "nixl_default_backend": "UCX",
+      "nixl_path": "nixl_connector.py",
+      "nixl_sha256": "d0f82e4a2ae8c8ae6c8a0d538ebddff4d1da8147926bb5a640a4095b5096d275",
+      "nixl_supports_hma": true,
+      "nonwinner_blocks": "empty",
+      "p2p_nccl_connector_registered": true,
+      "python": "/usr/bin/python3",
+      "python_abi": "cpython-312-x86_64-linux-gnu",
+      "site": "/usr/local/lib/python3.12/dist-packages",
+      "torch": "2.10.0+cu129",
+      "vllm": "0.19.1"
+    }
+  },
+  "models": {
+    "glm53": {
+      "architecture": "GlmMoeDsaForCausalLM",
+      "config_sha256": "3ac72612095574542f7fff847ada8e59d9199dd8af44bdf625d7e02615572e69",
+      "filesystem": "nfs4",
+      "p_d": "/mnt/raid/models/GLM-5.3",
+      "shard_bytes": 755632050320,
+      "shard_names_and_sizes_sha256": "435d86cdd8bfad6b0b30e1b2ea6b75bb419951f0b21d2b4ca63ab655e9af928e",
+      "shards": 141,
+      "tokenizer_sha256": "19e773648cb4e65de8660ea6365e10acca112d42a854923df93db4a6f333a82d"
+    },
+    "kimi": {
+      "architecture": "KimiK25ForConditionalGeneration",
+      "both_local_filesystems": "xfs",
+      "config_sha256": "85825ca6e18cbe539eb83ee09eedfb3f4222265929f06e9f535a6d9364f55899",
+      "container": "/mnt/raid/models/Kimi-K2.6",
+      "d": "@@VOLUME_1@@@@ACCOUNT_SUFFIX@@/kimi-new/checkpoint/7eb5002f6aadc958aed6a9177b7ed26bb94011bb",
+      "kv_lora_rank": 512,
+      "max_position_embeddings": 262144,
+      "p": "@@VOLUME_1@@@@ACCOUNT_SUFFIX@@/kimi-k2.6/checkpoint/7eb5002f6aadc958aed6a9177b7ed26bb94011bb",
+      "shard_bytes": 595177988208,
+      "shard_names_and_sizes_sha256": "6cddf5b53383996cab8c74703c7553006fbb9ea6d19777ccfadda7cd6e58acca",
+      "shards": 64,
+      "tokenizer_code_sha256": "2ab1ffb6f5c4380758bd8d9752ff1041c09024182676a4311528fbdf92fb9599",
+      "tokenizer_vocab_sha256": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+      "weights_json_index_sha256": "00a982d005d6e39b25cfcb379a7e6d57f393fc0346e70892ea4271c259c0d1e3"
+    },
+    "v4": {
+      "architecture": "DeepseekV4ForCausalLM",
+      "config_sha256": "5fe4568daee51c208cb8a79538eaeda090ae011ade1dee2c386aa95f569c810e",
+      "filesystem": "nfs4",
+      "p_d": "/mnt/raid/models/DeepSeek-V4-Pro",
+      "shard_bytes": 864721029744,
+      "shard_names_and_sizes_sha256": "ba9348b6317ec35ddad1558238eddbe2af2a0d00441b269bbea06638c80e3bad",
+      "shards": 64,
+      "tokenizer_sha256": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf"
+    }
+  },
+  "nixl_reuse": {
+    "binding_elf_needed": [
+      "libnixl.so",
+      "libserdes.so",
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "ec5_cu13_binding_bytes": 1103825,
+    "ec5_cu13_binding_filename": "nixl_cu13/_bindings.cpython-312-x86_64-linux-gnu.so",
+    "ec5_cu13_utils_bytes": 187232,
+    "ec5_cu13_utils_filename": "nixl_cu13/_utils.cpython-312-x86_64-linux-gnu.so",
+    "ec5_nixl_1_1_0_wheel_tag": "cp312-cp312-manylinux_2_28_x86_64",
+    "last_status": "compatible CPython/CUDA-major candidate in both ec5 images; exact 7d6 dependency mount/import, GPU driver and RDMA behavior remain unverified",
+    "p_only_existing_installed_libnixl_1_4_1": "@@VOLUME_0@@@@ACCOUNT_SUFFIX@@/glm53-store-bridge.ZY0JHwah/runtime-dist-packages/.nixl_cu13.mesonpy.libs/libnixl.so",
+    "vllm_0_20_1_expected_imports": [
+      "nixl._api.nixl_agent",
+      "nixl._api.nixl_agent_config",
+      "nixl._bindings.nixlXferTelemetry"
+    ],
+    "wheel_basenames_found_in_selected_host_cache_search": [],
+    "wrapper_selects_package_using": "torch.version.cuda major"
+  },
+  "scope": {
+    "d": "@@D_HOST@@",
+    "full_shard_hashes_computed": false,
+    "gpu_used": false,
+    "installed_or_copied_runtime": false,
+    "model_loaded": false,
+    "only_cpu_source_and_artifact_inventory": true,
+    "p": "@@P_HOST@@"
+  },
+  "source_paths": {
+    "formal_single_node_created": "@@P_HOST@@:@@PROJECTS_ROOT@@/sllm-v4-pro/cache-competition-20261109/glm53-four-condition-20261118/formal-b2-runs/B2-GLM53-S1-20261120T163053Z/worker-{K,D,G}-created.json",
+    "glm_p_runtime": "@@P_HOST@@:@@VOLUME_0@@@@ACCOUNT_SUFFIX@@/glm53-store-bridge.ZY0JHwah/runtime-dist-packages",
+    "vllm_repo_merge_sha": "2285cfca464f9b8e3043df5c6517b4c77ccd0e0e",
+    "vllm_repo_pr": "https://github.com/vllm-project/vllm/pull/46865"
+  }
+}

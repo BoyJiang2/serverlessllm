@@ -12,9 +12,9 @@
 
 ## 三模型联合复现
 
-- [V11 实验索引](v11/README.md) 说明 V11、双机 v7 配置和旧 V7 的关系。
-- [813 GiB 双机 B1/B2 基线](v11/v7-nvme/README.md) 提供报告、逐段数据、启动计划、补丁和校验。
-- [五档内存池消融](v11/v7-extreme/README.md) 列出档位、证据和验收状态。
+- [三模型切换实验索引](experiments/three-model-switching/README.md) 列出双机权重 Store、Sleep L2 和内存池消融。
+- [813 GiB 双机 B1/B2 基线](experiments/three-model-switching/weight-store-and-sleep-l2/README.md) 提供报告、逐段数据、启动计划、补丁和校验。
+- [五档内存池消融](experiments/three-model-switching/memory-pool-ablation/README.md) 列出档位、证据和验收状态。
 - [复现 Skills](skills/README.md) 提供从公开仓库验包到准备实机复跑的操作步骤。
 - [其他基线](baselines/) 收录与上述三模型独立维护的参考工件。
 
