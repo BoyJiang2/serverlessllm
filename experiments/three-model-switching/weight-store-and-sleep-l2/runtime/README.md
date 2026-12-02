@@ -2,12 +2,13 @@
 
 ## 实验执行源码
 
-| 机制 | 实际控制入口 | 模型适配 |
-| --- | --- | --- |
-| 双机启动、服务就绪和切换 | [B1 round](B1/v6_round.py) · [B2 round](B2/v6_round.py) · [B2 worker 启动](B2/v6_worker_command.py) · [vLLM CLI/解析](B2/v6_worker_entry.py) | 使用逐轮 P/D 计划和配套版本 |
-| B1 SLLM 权重 Store | [Store/LMCache 生命周期](B1/v6_sidecars.py) · [B1 Store 加载](B1/b1-v6/loader-overlay/) | [DeepSeek 原生 Store 与 C++ 源码](../../../../deepseek-v4-pro/native/sllm_store/) |
-| B2 Sleep L2 | [原 Worker 切换](B2/phase1c_transition.py) · [Sleep 控制 socket](B2/phase1c-overlay/pd_1c_control_socket.py) | [V4 Sleep/FD/Store 实现](../../../../deepseek-v4-pro/pd-overlays/host-kv/) · [GLM 5.3 实现](../../../../glm/pd-overlays/host-kv/) |
-| LMCache Host KV | [启动与池观测](B2/phase1b_lmcache.py) · [实际服务入口](lmcache/formal-nostore-813-reference/overlay/b2_shared_lmcache_server.py) | P 端常驻，原服务源文件 SHA 与发布计划一致。调用 LMCache multiprocess HTTP 服务、共享池与 VMM FD receiver。 |
+双机启动、服务就绪和切换由 B1/B2 的 round 控制器协调。Worker 启动器读取逐轮的 P/D 计划和配套版本，入口负责解析 vLLM 参数。 [B1 round](B1/v6_round.py) · [B2 round](B2/v6_round.py) · [B2 Worker 启动](B2/v6_worker_command.py) · [vLLM CLI 与参数解析](B2/v6_worker_entry.py)
+
+B1 在切换前启动和检查 Store 与 LMCache 服务，新 Worker 通过对应 loader 从权重池恢复。 [Store/LMCache 生命周期](B1/v6_sidecars.py) · [B1 Store 加载](B1/b1-v6/loader-overlay/) · [DeepSeek 原生 Store 与 C++ 源码](../../../../deepseek-v4-pro/native/sllm_store/)
+
+B2 通过控制 socket 在原 Worker 上执行 Sleep L2 切换。V4 与 GLM-5.3 各自维护模型相关的恢复和 FD 绑定实现。 [原 Worker 切换](B2/phase1c_transition.py) · [Sleep 控制 socket](B2/phase1c-overlay/pd_1c_control_socket.py) · [V4 Sleep/FD/Store 实现](../../../../deepseek-v4-pro/pd-overlays/host-kv/) · [GLM 5.3 实现](../../../../glm/pd-overlays/host-kv/)
+
+LMCache Host KV 常驻在 P 端，通过 multiprocess HTTP 服务管理共享池，并使用 VMM FD receiver。归档的服务入口源码 SHA 与发布计划一致。 [启动与池观测](B2/phase1b_lmcache.py) · [实际服务入口](lmcache/formal-nostore-813-reference/overlay/b2_shared_lmcache_server.py)
 
 [source-index.json](source-index.json) 记录已核对的 B1/B2 源码封包、原始和发布 SHA-256。宿主机部署地址和目录用变量绑定。渲染时会核对源文件，并将 LMCache 启动器内的历史辅助源码 SHA 绑定到本次渲染后的文件。此动作保留原始归档 SHA。
 

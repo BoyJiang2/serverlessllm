@@ -27,11 +27,9 @@ Repeat for D and the intended sequence. This operation renders JSON and makes no
 
 ## Environment and inputs
 
-| Model | vLLM | Checkpoint revision | Docker image config ID prefix |
-| --- | --- | --- | --- |
-| Kimi-K2.6 | 0.20.1 | `7eb5002f6aadc958aed6a9177b7ed26bb94011bb` | `7d6a368950d1` |
-| GLM-5.3 | 0.30.0 | `aca966e4e02791568aa6a4ced368624b3d897f42` | `d076d77d8dad` |
-| DeepSeek-V4-Pro | 0.20.1 | `b5968e9190ef611bbf34a7229255be88a0e937c1` | `7d6a368950d1` |
+Kimi-K2.6 uses vLLM `0.20.1` and checkpoint revision `7eb5002f6aadc958aed6a9177b7ed26bb94011bb`. DeepSeek-V4-Pro uses the same vLLM version with checkpoint revision `b5968e9190ef611bbf34a7229255be88a0e937c1`. Both use the Docker image config ID beginning with `7d6a368950d1`.
+
+GLM-5.3 uses vLLM `0.30.0`, checkpoint revision `aca966e4e02791568aa6a4ced368624b3d897f42` and the Docker image config ID beginning with `d076d77d8dad`.
 
 Use the full config IDs in [manifest.json](manifest.json). The original images are custom builds with restricted distribution. Obtain the image archive or a registry reference and manifest digest from an authorized distributor, then verify the local image ID with `docker image inspect --format '{{.Id}}' IMAGE`. The config ID is distinct from the registry manifest digest. The dataset layout, model/tokenizer revision, metadata digests, shard counts and shard size digest are in each plan. Use the corresponding immutable model revision. Verify the Store packs against the matching checkpoint revision and engine overlays before attempting B1. Original dependency mounts include NIXL 0.10.1 and the LMCache 0.5.5 HMA site. A complete verified transitive lock and public retrieval recipe for both custom image bases are still pending.
 
